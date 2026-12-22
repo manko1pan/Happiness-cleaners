@@ -331,23 +331,36 @@ html[data-theme="light"] .card-media{background:linear-gradient(135deg,#E6EDF4,#
 .prod-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
 .card-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
 
-.card-title-row{
-  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+/* اسم المنتج بالعرض الكامل */
+.card-title{
+  font-size:1rem;font-weight:800;line-height:1.45;color:var(--text);
+  min-height:2.9em;
+  overflow:hidden;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
 }
-.card-title-row h3{
-  font-size:.95rem;font-weight:800;line-height:1.5;color:var(--text);
-  flex:1;min-width:0;
+.unit{font-size:.76rem;color:var(--muted);font-weight:500}
+.price-row{
+  display:flex;align-items:center;justify-content:flex-start;gap:8px;
+  margin-top:auto;padding-top:4px;
 }
+.price{font-size:1.4rem;font-weight:900;color:var(--brand);letter-spacing:-.4px}
+.price small{font-size:.7rem;font-weight:800;color:var(--gold)}
+
+/* شارة التصنيف تحت السعر */
 .cat-tag-inline{
-  flex-shrink:0;
-  padding:2px 9px;border-radius:999px;font-size:.65rem;font-weight:800;
-  background:var(--brand-soft);color:var(--brand);border:1px solid var(--line);
+  display:inline-flex;
+  align-self:flex-start;
+  padding:3px 12px;
+  border-radius:999px;
+  font-size:.68rem;
+  font-weight:800;
+  background:var(--brand-soft);
+  color:var(--brand);
+  border:1px solid var(--line);
   white-space:nowrap;
 }
-.unit{font-size:.76rem;color:var(--muted);font-weight:500;margin-top:-4px}
-.price-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:4px}
-.price{font-size:1.32rem;font-weight:900;color:var(--brand);letter-spacing:-.4px}
-.price small{font-size:.7rem;font-weight:800;color:var(--gold)}
 
 .card-admin{
   display:flex;flex-direction:column;gap:8px;
@@ -454,6 +467,9 @@ html[data-theme="light"] .card-media{background:linear-gradient(135deg,#E6EDF4,#
 }
 .modal-close:hover{background:var(--danger);color:#fff;border-color:transparent}
 .modal-body{padding:20px}
+
+/* ===== الكاميرا فوق أي مودال مفتوح ===== */
+#scannerModal{z-index:1300}
 
 /* ============ LIGHTBOX ============ */
 .lightbox-content{
@@ -605,8 +621,8 @@ label.lbl textarea{resize:vertical;min-height:70px}
   .hero-card b{font-size:.68rem}
   .grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px}
   .card-body{padding:12px}
-  .card-title-row h3{font-size:.85rem}
-  .price{font-size:1.1rem}
+  .card-title{font-size:.88rem;min-height:2.7em}
+  .price{font-size:1.15rem}
   .form-row{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr;gap:24px}
   .toolbar{padding:12px;gap:10px}
@@ -1233,14 +1249,12 @@ label.lbl textarea{resize:vertical;min-height:70px}
             mediaInner +
           '</div>' +
           '<div class="card-body">' +
-            '<div class="card-title-row">' +
-              '<h3>' + escapeHtml(p.name) + '</h3>' +
-              '<span class="cat-tag-inline">' + escapeHtml(p.cat) + '</span>' +
-            '</div>' +
+            '<h3 class="card-title">' + escapeHtml(p.name) + '</h3>' +
             (p.unit ? '<p class="unit">' + escapeHtml(p.unit) + '</p>' : '') +
             '<div class="price-row">' +
               '<span class="price">' + escapeHtml(p.price) + ' <small>ج.م</small></span>' +
             '</div>' +
+            '<span class="cat-tag-inline">' + escapeHtml(p.cat) + '</span>' +
             '<div class="card-admin admin-only">' +
               '<div class="barcode-wrap"><svg class="barcode-svg" data-code="' + escapeHtml(p.barcode) + '"></svg></div>' +
               '<div class="card-actions">' +
@@ -1453,10 +1467,8 @@ label.lbl textarea{resize:vertical;min-height:70px}
         }
       }
     }else{
-      // القيم الافتراضية للمنتج الجديد
       $('f_name').value = 'منتج';
       $('f_price').value = '100';
-      // لا نولّد باركود وهمي — المستخدم يمسح أو يكتب
     }
 
     openModal('productModal');
@@ -1604,7 +1616,6 @@ label.lbl textarea{resize:vertical;min-height:70px}
     }
     const readerEl = $('reader');
 
-    // تنسيقات الباركودات الشائعة فقط (تجنب قراءات خاطئة)
     let formats;
     try{
       if(typeof Html5QrcodeSupportedFormats !== 'undefined'){
@@ -1676,9 +1687,15 @@ label.lbl textarea{resize:vertical;min-height:70px}
     if(scanMode === 'add'){
       stopScanner();
       closeModal('scannerModal');
+
+      /* لو مودال المنتج مقفول، افتحه أولاً قبل ما نحط الباركود
+         عشان openProductModal بيعمل form.reset() ويمسح الباركود */
+      if(!$('productModal').classList.contains('open')){
+        openProductModal();
+      }
+
       $('f_barcode').value = code;
       updatePreview();
-      if(!$('productModal').classList.contains('open')) openProductModal();
       toast('تم قراءة الباركود', 'ok');
       return;
     }
