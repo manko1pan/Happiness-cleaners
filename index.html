@@ -1,61 +1,96 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080E15">
 <title>منظفات السعادة | منظفات ومستحضرات تجميل</title>
 <meta name="description" content="منظفات السعادة - محل منظفات ومستحضرات تجميل. البيع داخل المحل فقط، لا يوجد توصيل.">
+
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem('saada_theme');
+    if(!t) t = 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+  }catch(e){ document.documentElement.setAttribute('data-theme','dark'); }
+})();
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Reem+Kufi:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;500;600;700&family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
 <style>
 /* ============ RESET & TOKENS ============ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --deep:#041C15;
-  --emerald-900:#063326;
-  --emerald-800:#0A4433;
-  --emerald-700:#0E5842;
-  --emerald-600:#14755A;
-  --emerald-500:#1C9673;
-  --emerald-100:#E4F3EC;
-  --gold:#C8A96A;
-  --gold-light:#E7D6AE;
-  --gold-dark:#A8874A;
-  --ivory:#F7F3EA;
-  --cream:#FCFAF5;
-  --white:#ffffff;
-  --ink:#10201A;
-  --muted:#6E7F77;
-  --line:#E7E0D2;
-  --radius:22px;
-  --radius-sm:14px;
-  --shadow-sm:0 2px 14px rgba(5,34,26,.06);
-  --shadow:0 14px 38px rgba(5,34,26,.10);
-  --shadow-lg:0 30px 76px rgba(5,34,26,.22);
+  --font-body:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-head:'El Messiri','Tajawal',sans-serif;
+  --radius:18px;
+  --radius-sm:12px;
   --ease:cubic-bezier(.22,.68,.36,1);
-  --font-display:'Reem Kufi','Cairo',sans-serif;
+  --gold:#D5B36E;
+  --gold-2:#EAD3A0;
+  --ok:#39B58B;
+  --danger:#E5675C;
+  --hero-1:#050B12;
+  --hero-2:#0C2135;
+}
+/* الوضع الليلي (افتراضي) */
+html[data-theme="dark"]{
+  --bg:#080E15;
+  --bg-2:#0C141D;
+  --surface:#0F1A24;
+  --surface-2:#132130;
+  --text:#E8F0F7;
+  --text-2:#C2D0DC;
+  --muted:#8FA3B4;
+  --line:#1E2C3A;
+  --brand:#7FB3E0;
+  --brand-2:#A6CBEC;
+  --brand-soft:#13273A;
+  --gold-soft:#1C2731;
+  --shadow-sm:0 2px 12px rgba(0,0,0,.35);
+  --shadow:0 16px 40px rgba(0,0,0,.48);
+  --shadow-lg:0 30px 70px rgba(0,0,0,.65);
+}
+/* الوضع النهاري */
+html[data-theme="light"]{
+  --bg:#F5F2EC;
+  --bg-2:#FFFDF8;
+  --surface:#FFFFFF;
+  --surface-2:#FAF7F1;
+  --text:#16212B;
+  --text-2:#3C4B58;
+  --muted:#6D7B88;
+  --line:#E7E1D6;
+  --brand:#1C3F63;
+  --brand-2:#2B5C89;
+  --brand-soft:#E9EFF6;
+  --gold-soft:#F7F0DF;
+  --shadow-sm:0 2px 12px rgba(22,33,43,.07);
+  --shadow:0 16px 40px rgba(22,33,43,.10);
+  --shadow-lg:0 30px 70px rgba(22,33,43,.22);
 }
 html{scroll-behavior:smooth}
 body{
-  font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
-  background:
-    radial-gradient(900px 500px at 100% 0%, rgba(200,169,106,.08), transparent 60%),
-    radial-gradient(700px 400px at 0% 100%, rgba(28,150,115,.06), transparent 60%),
-    var(--cream);
-  color:var(--ink);
-  line-height:1.75;
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.8;
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
+  transition:background .3s var(--ease),color .3s var(--ease);
 }
 img,svg{display:block;max-width:100%}
 button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
 button{cursor:pointer;border:none;background:none}
 a{text-decoration:none;color:inherit}
 .container{width:min(1240px,92%);margin-inline:auto}
-section{scroll-margin-top:96px}
+section{scroll-margin-top:88px}
 
 /* ============ ADMIN VISIBILITY ============ */
 body:not(.admin-mode) .admin-only{display:none !important}
@@ -63,474 +98,530 @@ body:not(.admin-mode) .admin-only{display:none !important}
 /* ============ BUTTONS ============ */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  padding:11px 22px;border-radius:999px;font-weight:700;font-size:.95rem;
-  transition:all .28s var(--ease);white-space:nowrap;position:relative;overflow:hidden;
+  padding:11px 22px;border-radius:999px;font-weight:700;font-size:.94rem;
+  transition:all .25s var(--ease);white-space:nowrap;
 }
-.btn.primary{
-  background:linear-gradient(135deg,var(--gold),var(--gold-light));
-  color:var(--deep);box-shadow:0 10px 26px rgba(200,169,106,.30);
-}
-.btn.primary:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(200,169,106,.42)}
-.btn.outline{
-  background:transparent;color:var(--emerald-700);border:1.5px solid var(--emerald-600);
-}
-.btn.outline:hover{background:var(--emerald-600);color:#fff;transform:translateY(-2px)}
-.btn.ghost{
-  background:rgba(200,169,106,.12);color:var(--emerald-800);
-  border:1px solid rgba(200,169,106,.35);
-}
-.btn.ghost:hover{background:rgba(200,169,106,.22);border-color:var(--gold)}
+.btn.primary{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1B1408;
+  box-shadow:0 10px 26px rgba(213,179,110,.28)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(213,179,110,.45)}
+.btn.outline{background:transparent;color:var(--brand);border:1.6px solid var(--brand)}
+.btn.outline:hover{background:var(--brand);color:#fff;transform:translateY(-2px)}
+.btn.ghost{background:var(--brand-soft);color:var(--brand);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--brand);transform:translateY(-2px)}
 .btn.lg{padding:15px 34px;font-size:1.02rem}
-.btn.tiny{
-  padding:7px 14px;font-size:.8rem;border-radius:999px;
-  background:var(--emerald-100);color:var(--emerald-700);
-}
-.btn.tiny:hover{background:var(--emerald-600);color:#fff}
-.btn.tiny.danger{background:#fdeceb;color:#b3261e}
-.btn.tiny.danger:hover{background:#b3261e;color:#fff}
+.btn.tiny{padding:7px 14px;font-size:.78rem;border-radius:999px;background:var(--brand-soft);color:var(--brand)}
+.btn.tiny:hover{background:var(--brand);color:#fff}
+.btn.tiny.danger{background:rgba(229,103,92,.14);color:var(--danger)}
+.btn.tiny.danger:hover{background:var(--danger);color:#fff}
 
 /* ============ HEADER ============ */
 .site-header{
   position:sticky;top:0;z-index:900;
-  background:rgba(252,250,245,.84);
+  background:color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter:blur(18px) saturate(180%);
   -webkit-backdrop-filter:blur(18px) saturate(180%);
-  border-bottom:1px solid rgba(200,169,106,.28);
+  border-bottom:1px solid var(--line);
   transition:box-shadow .3s var(--ease);
 }
-.site-header.scrolled{box-shadow:0 8px 30px rgba(5,34,26,.08)}
-.header-inner{display:flex;align-items:center;gap:24px;padding:12px 0}
-.brand{display:flex;align-items:center;gap:12px;user-select:none}
-.brand-mark{
-  width:48px;height:48px;border-radius:15px;display:grid;place-items:center;
-  background:linear-gradient(135deg,var(--gold),var(--gold-light));
-  color:var(--deep);font-size:1.4rem;
-  box-shadow:0 10px 24px rgba(200,169,106,.32);
-  animation:pulseMark 4.5s ease-in-out infinite;
+.site-header.scrolled{box-shadow:0 10px 34px rgba(0,0,0,.25)}
+.header-inner{display:flex;align-items:center;gap:12px;padding:10px 0;min-height:74px}
+
+.brand{display:flex;align-items:center;gap:12px;flex-shrink:0;min-width:0}
+.brand-logo-wrap{
+  width:52px;height:52px;border-radius:14px;display:grid;place-items:center;
+  background:var(--surface);border:1px solid var(--line);
+  box-shadow:var(--shadow-sm);overflow:hidden;flex-shrink:0;
 }
-@keyframes pulseMark{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-.brand-text{display:flex;flex-direction:column;line-height:1.25}
+.brand-logo{width:100%;height:100%;object-fit:contain;padding:3px}
+.brand-logo-fallback{display:none;font-size:1.5rem;place-items:center;width:100%;height:100%;
+  background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1B1408}
+.brand-text{display:flex;flex-direction:column;line-height:1.25;min-width:0}
 .brand-text strong{
-  font-family:var(--font-display);font-size:1.2rem;font-weight:700;
-  color:var(--emerald-900);letter-spacing:-.2px;
+  font-family:var(--font-head);font-size:1.28rem;font-weight:700;
+  color:var(--text);letter-spacing:.2px;white-space:nowrap;
 }
-.brand-text small{font-size:.72rem;color:var(--gold-dark);font-weight:700;letter-spacing:.4px}
-.nav{display:flex;gap:6px;margin-inline-start:auto}
-.nav a{
-  padding:8px 14px;border-radius:999px;font-weight:600;font-size:.92rem;color:var(--muted);
-  transition:all .25s var(--ease);
+.brand-text small{font-size:.72rem;color:var(--gold);font-weight:700;letter-spacing:.3px;white-space:nowrap}
+
+.header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.header-end{
+  margin-inline-start:auto;
+  display:flex;align-items:center;gap:8px;flex-shrink:0;
 }
-.nav a:hover{color:var(--emerald-700);background:rgba(200,169,106,.12)}
-.header-actions{display:flex;gap:10px}
+.icon-btn{
+  width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+  background:var(--surface);border:1px solid var(--line);
+  transition:all .25s var(--ease);flex-shrink:0;color:var(--text);
+}
+.icon-btn:hover{border-color:var(--gold);transform:translateY(-2px)}
+.icon-btn svg{width:20px;height:20px}
+
+@media(max-width:920px){
+  .header-actions{display:none}
+  .header-inner{min-height:64px}
+}
+
+/* ============ SIDEBAR (على الشمال) ============ */
+.sidebar-overlay{
+  position:fixed;inset:0;z-index:980;
+  background:rgba(0,0,0,.6);backdrop-filter:blur(4px);
+  opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;
+}
+.sidebar-overlay.open{opacity:1;visibility:visible}
+.sidebar{
+  position:fixed;top:0;left:0;bottom:0;z-index:990;
+  width:310px;max-width:86vw;
+  background:var(--surface);
+  border-right:1px solid var(--line);
+  box-shadow:22px 0 60px rgba(0,0,0,.55);
+  transform:translateX(-100%);
+  transition:transform .35s var(--ease);
+  display:flex;flex-direction:column;overflow-y:auto;
+}
+.sidebar.open{transform:translateX(0)}
+.sidebar-head{
+  display:flex;align-items:center;gap:12px;
+  padding:18px 16px;border-bottom:1px solid var(--line);
+}
+.sidebar-head .brand-logo-wrap{width:44px;height:44px;border-radius:12px}
+.sidebar-title{flex:1;line-height:1.25;min-width:0}
+.sidebar-title strong{font-family:var(--font-head);font-size:1.05rem;color:var(--text);display:block}
+.sidebar-title small{font-size:.72rem;color:var(--gold);font-weight:700}
+.sidebar-nav{display:flex;flex-direction:column;gap:4px;padding:14px}
+.sidebar-nav a{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 14px;border-radius:12px;
+  font-weight:700;font-size:.94rem;color:var(--text-2);
+  transition:all .2s var(--ease);
+  position:relative;
+}
+.sidebar-nav a:hover,.sidebar-nav a.active{background:var(--brand-soft);color:var(--brand)}
+.nav-ico{
+  width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+  background:var(--surface-2);flex-shrink:0;color:var(--text-2);
+}
+.nav-ico svg{width:18px;height:18px}
+.sidebar-nav a:hover .nav-ico,
+.sidebar-nav a.active .nav-ico{background:var(--brand);color:#fff}
+.sidebar-nav a.active::after{
+  content:"";position:absolute;inset-inline-end:10px;top:50%;transform:translateY(-50%);
+  width:6px;height:6px;border-radius:50%;background:var(--brand);
+}
+.sidebar-foot{
+  margin-top:auto;padding:16px;border-top:1px solid var(--line);
+  display:flex;flex-direction:column;gap:6px;
+  font-size:.82rem;color:var(--muted);font-weight:600;
+}
 
 /* ============ HERO ============ */
 .hero{
   position:relative;overflow:hidden;
   background:
-    radial-gradient(900px 520px at 88% -12%, rgba(200,169,106,.22), transparent 60%),
-    radial-gradient(700px 460px at 4% 112%, rgba(28,150,115,.28), transparent 62%),
-    linear-gradient(155deg,#041C15 0%,#063326 48%,#0A4433 100%);
-  color:#fff;padding:88px 0 96px;
+    radial-gradient(900px 520px at 88% -12%,rgba(213,179,110,.18),transparent 60%),
+    radial-gradient(700px 460px at 4% 112%,rgba(43,92,137,.42),transparent 62%),
+    linear-gradient(155deg,var(--hero-1) 0%,var(--hero-2) 100%);
+  color:#fff;padding:78px 0 86px;
 }
 .hero::before{
-  content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;
-  background-image:linear-gradient(115deg, rgba(200,169,106,.06) 1px, transparent 1px);
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(115deg,rgba(234,211,160,.07) 1px,transparent 1px);
   background-size:46px 46px;
-  mask-image:radial-gradient(700px 380px at 70% 30%, #000, transparent 75%);
-  -webkit-mask-image:radial-gradient(700px 380px at 70% 30%, #000, transparent 75%);
+  mask-image:radial-gradient(720px 380px at 70% 30%,#000,transparent 75%);
+  -webkit-mask-image:radial-gradient(720px 380px at 70% 30%,#000,transparent 75%);
 }
-.hero::after{
-  content:"";position:absolute;inset:0;pointer-events:none;opacity:.04;
-  background-image:radial-gradient(circle,#fff 1px,transparent 1px);
-  background-size:28px 28px;
-}
-.hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative;z-index:2}
+.hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;position:relative;z-index:2}
 .pill{
   display:inline-flex;align-items:center;gap:8px;
   padding:7px 18px;border-radius:999px;font-size:.82rem;font-weight:700;
-  background:rgba(200,169,106,.12);border:1px solid rgba(200,169,106,.42);
-  color:var(--gold-light);backdrop-filter:blur(8px);margin-bottom:22px;
+  background:rgba(234,211,160,.12);border:1px solid rgba(234,211,160,.42);
+  color:var(--gold-2);margin-bottom:20px;
 }
-.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(200,169,106,.22);animation:dot 2s infinite}
-@keyframes dot{0%,100%{opacity:1}50%{opacity:.35}}
+.pill::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold-2);
+  box-shadow:0 0 0 4px rgba(234,211,160,.22)}
 .hero h1{
-  font-family:var(--font-display);
-  font-size:clamp(2rem,4.2vw,3.5rem);font-weight:700;line-height:1.4;letter-spacing:-.5px;
-  margin-bottom:20px;
+  font-family:var(--font-head);
+  font-size:clamp(1.9rem,4vw,3.2rem);font-weight:700;line-height:1.45;letter-spacing:-.2px;
+  margin-bottom:16px;
 }
 .hero h1 span{
-  background:linear-gradient(135deg,var(--gold-light),#fff);
+  background:linear-gradient(135deg,var(--gold-2),#fff);
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.hero p.lead{font-size:1.06rem;color:rgba(255,255,255,.74);max-width:56ch;margin-bottom:34px;font-weight:400}
-.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:44px}
-.hero .btn.outline{border-color:rgba(200,169,106,.6);color:var(--gold-light)}
-.hero .btn.outline:hover{background:var(--gold);color:var(--deep);border-color:var(--gold)}
-.hero-stats{display:flex;gap:38px;flex-wrap:wrap}
-.stat b{display:block;font-size:1.7rem;font-weight:900;color:var(--gold-light);line-height:1.2}
-.stat span{font-size:.82rem;color:rgba(255,255,255,.6);font-weight:600}
+.hero p.lead{font-size:1.02rem;color:rgba(255,255,255,.75);max-width:56ch;margin-bottom:30px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .btn.outline{border-color:rgba(234,211,160,.55);color:var(--gold-2)}
+.hero .btn.outline:hover{background:var(--gold-2);color:#1B1408;border-color:var(--gold-2)}
 
-/* hero art */
-.hero-art{position:relative;height:420px}
-.orb{position:absolute;border-radius:50%;filter:blur(54px);opacity:.5}
-.orb-1{width:280px;height:280px;background:#1C9673;top:-40px;right:-40px;animation:float1 9s ease-in-out infinite}
-.orb-2{width:220px;height:220px;background:var(--gold);bottom:-30px;left:-30px;opacity:.32;animation:float2 11s ease-in-out infinite}
-@keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(-22px,26px)}}
-@keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(26px,-20px)}}
-.float-card{
-  position:absolute;display:flex;flex-direction:column;align-items:center;gap:6px;
-  padding:18px 22px;border-radius:20px;
-  background:rgba(255,255,255,.07);border:1px solid rgba(200,169,106,.28);
-  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-  box-shadow:0 18px 44px rgba(0,0,0,.24);
-  animation:floatCard 6s ease-in-out infinite;
+.hero-art{
+  position:relative;height:360px;
+  border-radius:24px;overflow:hidden;
+  border:1px solid rgba(234,211,160,.16);
+  background:rgba(255,255,255,.025);
 }
-.float-card span{font-size:2.1rem;line-height:1}
-.float-card b{font-size:.82rem;font-weight:700;color:var(--gold-light)}
-.fc-1{top:6%;right:12%;animation-delay:0s}
-.fc-2{top:36%;left:4%;animation-delay:.9s}
-.fc-3{bottom:12%;right:22%;animation-delay:1.8s}
-.fc-4{bottom:2%;left:24%;animation-delay:2.7s}
-@keyframes floatCard{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(1.5deg)}}
-
-/* ============ NOTICE ============ */
-.notice{
-  background:linear-gradient(135deg,#FBF6EA,#FFFDF8);
-  border-block:1px solid rgba(200,169,106,.28);
-  padding:26px 0;
+.hero-art-orb{position:absolute;border-radius:50%;filter:blur(50px);opacity:.5}
+.hero-art-orb.a{width:220px;height:220px;background:#2B5C89;top:14px;right:14px}
+.hero-art-orb.b{width:180px;height:180px;background:var(--gold);bottom:14px;left:14px;opacity:.35}
+.hero-art-grid{
+  position:absolute;inset:0;
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:14px;
+  align-content:center;
 }
-.notice-inner{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center;text-align:center}
-.notice-icon{
-  width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem;
-  background:#fff;box-shadow:var(--shadow-sm);border:1px solid rgba(200,169,106,.35);flex-shrink:0;
+.hero-card{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  padding:14px 10px;border-radius:16px;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(234,211,160,.22);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  min-height:100px;
 }
-.notice h2{font-size:1.1rem;font-weight:800;color:var(--gold-dark);margin-bottom:2px}
-.notice p{font-size:.92rem;color:#8C7640;font-weight:500}
+.hero-card svg{width:34px;height:34px;color:var(--gold-2);stroke-width:1.8}
+.hero-card b{font-size:.78rem;font-weight:700;color:var(--gold-2)}
 
 /* ============ SECTION HEAD ============ */
-.section-head{text-align:center;max-width:660px;margin:0 auto 44px}
+.section-head{text-align:center;max-width:680px;margin:0 auto 40px}
 .section-head .eyebrow{
   display:inline-flex;align-items:center;gap:12px;
-  font-size:.78rem;font-weight:800;letter-spacing:2px;
-  color:var(--gold-dark);margin-bottom:12px;
+  font-size:.76rem;font-weight:800;letter-spacing:2px;
+  color:var(--gold);margin-bottom:10px;
 }
 .section-head .eyebrow::before,
-.section-head .eyebrow::after{
-  content:"";width:34px;height:1px;
-  background:linear-gradient(90deg,transparent,var(--gold));
-}
-.section-head .eyebrow::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.section-head .eyebrow::after{content:"";width:32px;height:1px;background:var(--gold);opacity:.5}
 .section-head h2{
-  font-family:var(--font-display);
-  font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;
-  letter-spacing:-.4px;margin-bottom:10px;color:var(--emerald-900);
+  font-family:var(--font-head);
+  font-size:clamp(1.5rem,3vw,2.15rem);font-weight:700;
+  margin-bottom:10px;color:var(--text);
 }
-.section-head p{color:var(--muted);font-size:.98rem}
+.section-head p{color:var(--muted);font-size:.95rem}
 
 /* ============ TOOLBAR ============ */
-.products{padding:80px 0}
+.products{padding:74px 0}
 .toolbar{
-  display:flex;gap:14px;flex-wrap:wrap;align-items:center;
-  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
-  padding:14px;box-shadow:var(--shadow-sm);margin-bottom:22px;
+  display:flex;gap:12px;flex-wrap:wrap;align-items:center;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px;box-shadow:var(--shadow-sm);margin-bottom:20px;
 }
-.field{position:relative;flex:1;min-width:230px}
+.field{position:relative;flex:1;min-width:220px}
 .field input{
-  width:100%;padding:12px 44px 12px 16px;border-radius:var(--radius-sm);
-  border:1.5px solid var(--line);background:var(--ivory);
-  font-size:.94rem;font-weight:500;transition:all .25s var(--ease);
+  width:100%;padding:12px 42px 12px 14px;border-radius:var(--radius-sm);
+  border:1.5px solid var(--line);background:var(--surface-2);
+  font-size:.94rem;font-weight:500;transition:all .2s var(--ease);
 }
-.field input:focus{outline:none;border-color:var(--gold);background:#fff;box-shadow:0 0 0 4px rgba(200,169,106,.15)}
-.field .icon{position:absolute;inset-inline-end:14px;top:50%;transform:translateY(-50%);font-size:1rem;opacity:.55;pointer-events:none}
-.field.barcode input{padding-inline-end:52px;font-family:'Cairo',monospace;letter-spacing:.5px}
+.field input::placeholder{color:var(--muted);opacity:.8}
+.field input:focus{outline:none;border-color:var(--gold);background:var(--surface);box-shadow:0 0 0 4px rgba(213,179,110,.14)}
+.field .icon{position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.field .icon svg{width:18px;height:18px}
+.field.barcode input{padding-inline-end:50px}
 .scan-inline{
-  position:absolute;inset-inline-end:8px;top:50%;transform:translateY(-50%);
+  position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);
   width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
-  background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--deep);font-size:.95rem;
+  background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1B1408;
   transition:transform .2s var(--ease);z-index:2;
 }
 .scan-inline:hover{transform:translateY(-50%) scale(1.08)}
+.scan-inline svg{width:18px;height:18px}
 
 .chips{display:flex;gap:8px;flex-wrap:wrap;padding:4px 0 0}
 .chip{
-  padding:8px 18px;border-radius:999px;font-size:.86rem;font-weight:700;
-  background:var(--ivory);color:var(--muted);border:1.5px solid var(--line);
-  transition:all .25s var(--ease);
+  padding:8px 16px;border-radius:999px;font-size:.84rem;font-weight:700;
+  background:var(--surface);color:var(--muted);border:1.5px solid var(--line);
+  transition:all .2s var(--ease);
 }
-.chip:hover{border-color:var(--gold);color:var(--emerald-700)}
-.chip.active{
-  background:linear-gradient(135deg,var(--gold),var(--gold-light));
-  color:var(--deep);border-color:transparent;box-shadow:0 6px 18px rgba(200,169,106,.28);
-}
+.chip:hover{border-color:var(--gold);color:var(--brand)}
+.chip.active{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1B1408;
+  border-color:transparent;box-shadow:0 8px 20px rgba(213,179,110,.25)}
 
 /* ============ GRID & CARDS ============ */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
 .card{
-  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
   overflow:hidden;display:flex;flex-direction:column;
-  transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease);
-  animation:cardIn .5s var(--ease) both;
+  transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s var(--ease),background .3s var(--ease);
 }
-@keyframes cardIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.card:hover{
-  transform:translateY(-8px);
-  box-shadow:0 26px 62px rgba(5,34,26,.14);
-  border-color:rgba(200,169,106,.55);
-}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:rgba(213,179,110,.5)}
 .card-media{
-  position:relative;height:158px;display:grid;place-items:center;
-  background:linear-gradient(135deg,#E9F4EE,#BFE2D1);
+  position:relative;aspect-ratio:4/3;
+  background:linear-gradient(135deg,#132130,#1B2E41);
+  display:grid;place-items:center;overflow:hidden;
+  cursor:pointer;
 }
-.card-media .emoji{font-size:3.4rem;filter:drop-shadow(0 8px 14px rgba(0,0,0,.14));transition:transform .4s var(--ease)}
-.card:hover .card-media .emoji{transform:scale(1.14) rotate(-6deg)}
-.cat-tag{
-  position:absolute;top:12px;inset-inline-start:12px;
-  padding:4px 12px;border-radius:999px;font-size:.7rem;font-weight:800;
-  background:rgba(255,255,255,.88);color:var(--emerald-800);
-  backdrop-filter:blur(6px);border:1px solid rgba(200,169,106,.35);
+html[data-theme="light"] .card-media{background:linear-gradient(135deg,#E6EDF4,#C6D6E6)}
+.card-media .emoji{
+  font-size:3.2rem;line-height:1;
+  transition:transform .3s var(--ease);position:relative;z-index:1;
 }
-.card-body{padding:16px;display:flex;flex-direction:column;gap:9px;flex:1}
-.card-body h3{font-size:.98rem;font-weight:800;line-height:1.55;color:var(--emerald-900)}
-.unit{font-size:.78rem;color:var(--muted);font-weight:500;margin-top:-4px}
-.price-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
-.price{
-  font-family:'Cairo',sans-serif;
-  font-size:1.35rem;font-weight:900;color:var(--emerald-700);letter-spacing:-.5px;
+.card:hover .card-media .emoji{transform:scale(1.12)}
+.prod-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2}
+.card-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cat-tag-inline{
+  display:inline-flex;align-self:flex-start;
+  padding:3px 10px;border-radius:999px;font-size:.68rem;font-weight:800;
+  background:var(--brand-soft);color:var(--brand);border:1px solid var(--line);
 }
-.price small{font-size:.72rem;font-weight:800;color:var(--gold-dark)}
-.instock{
-  font-size:.68rem;font-weight:800;padding:4px 10px;border-radius:999px;
-  background:var(--emerald-100);color:var(--emerald-700);
-  border:1px solid rgba(28,150,115,.18);white-space:nowrap;
+.card-body h3{font-size:.95rem;font-weight:800;line-height:1.5;color:var(--text)}
+.unit{font-size:.76rem;color:var(--muted);font-weight:500;margin-top:-4px}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:4px}
+.price{font-size:1.32rem;font-weight:900;color:var(--brand);letter-spacing:-.4px}
+.price small{font-size:.7rem;font-weight:800;color:var(--gold)}
+
+.card-admin{
+  display:flex;flex-direction:column;gap:8px;
+  padding-top:10px;margin-top:8px;border-top:1px dashed var(--line);
 }
 .barcode-wrap{
-  margin-top:4px;padding:8px;border-radius:10px;background:var(--ivory);
-  border:1px dashed rgba(200,169,106,.5);display:grid;place-items:center;min-height:64px;
+  padding:6px;border-radius:10px;
+  background:#F5F8FB;border:1px dashed rgba(0,0,0,.15);
+  display:grid;place-items:center;min-height:56px;
 }
-.barcode-wrap svg{width:100%;height:52px}
-.barcode-fallback{font-size:.72rem;font-weight:700;letter-spacing:1.6px;color:var(--muted)}
-.card-actions{display:flex;gap:8px;margin-top:auto;padding-top:6px}
+.barcode-wrap svg{width:100%;height:44px}
+.barcode-fallback{font-size:.7rem;font-weight:700;letter-spacing:1.4px;color:#1B1408}
+.card-actions{display:flex;gap:8px}
 
 /* ============ EMPTY ============ */
 .empty{
-  grid-column:1/-1;text-align:center;padding:70px 20px;
-  background:#fff;border:1.5px dashed rgba(200,169,106,.45);border-radius:var(--radius);
+  grid-column:1/-1;text-align:center;padding:64px 20px;
+  background:var(--surface);border:1.5px dashed var(--line);border-radius:var(--radius);
 }
-.empty span{font-size:3rem;display:block;margin-bottom:12px;opacity:.65}
-.empty h3{font-size:1.1rem;font-weight:800;color:var(--emerald-900);margin-bottom:6px}
-.empty p{color:var(--muted);font-size:.9rem}
+.empty span{font-size:2.8rem;display:block;margin-bottom:10px;opacity:.6}
+.empty h3{font-size:1.05rem;font-weight:800;color:var(--text);margin-bottom:6px}
+.empty p{color:var(--muted);font-size:.88rem}
 
 /* ============ FEATURES ============ */
-.features{padding:80px 0;background:#fff;border-block:1px solid var(--line)}
-.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.features{padding:74px 0;background:var(--bg-2);border-block:1px solid var(--line)}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
 .feature{
-  padding:30px 26px;border-radius:var(--radius);
-  background:linear-gradient(180deg,#FBF8F1,#fff);
-  border:1px solid var(--line);transition:all .3s var(--ease);
+  padding:26px 22px;border-radius:var(--radius);
+  background:var(--surface);border:1px solid var(--line);
+  transition:all .25s var(--ease);
 }
-.feature:hover{
-  background:#fff;transform:translateY(-6px);
-  box-shadow:var(--shadow);border-color:rgba(200,169,106,.55);
-}
+.feature:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--gold)}
 .feature .ico{
-  width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:1.5rem;
-  background:linear-gradient(135deg,var(--gold),var(--gold-light));margin-bottom:16px;
-  box-shadow:0 12px 28px rgba(200,169,106,.28);
+  width:52px;height:52px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--gold),var(--gold-2));
+  margin-bottom:14px;color:#1B1408;
 }
-.feature h3{font-size:1.02rem;font-weight:800;margin-bottom:8px;color:var(--emerald-900)}
-.feature p{font-size:.88rem;color:var(--muted);line-height:1.8}
+.feature .ico svg{width:26px;height:26px;stroke-width:2.2}
+.feature h3{font-size:1rem;font-weight:800;margin-bottom:6px;color:var(--text)}
+.feature p{font-size:.86rem;color:var(--muted);line-height:1.8}
 
-/* ============ VISIT ============ */
-.visit{padding:80px 0}
-.visit-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
-.visit-card{
-  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
-  padding:30px;box-shadow:var(--shadow-sm);transition:all .3s var(--ease);
+/* ============ BOTTOM NOTICE ============ */
+.notice{
+  background:linear-gradient(135deg,var(--gold-soft),var(--bg-2));
+  border-top:1px solid var(--line);
+  padding:22px 0;
 }
-.visit-card:hover{box-shadow:var(--shadow);transform:translateY(-5px);border-color:rgba(200,169,106,.45)}
-.visit-card .ico{
-  width:50px;height:50px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;
-  background:var(--ivory);border:1px solid rgba(200,169,106,.35);margin-bottom:16px;
+.notice-inner{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center;text-align:center}
+.notice-icon{
+  width:54px;height:54px;border-radius:15px;display:grid;place-items:center;
+  background:var(--surface);box-shadow:var(--shadow-sm);border:1px solid var(--line);
+  flex-shrink:0;color:var(--gold);
 }
-.visit-card h3{font-size:1rem;font-weight:800;color:var(--emerald-900);margin-bottom:10px}
-.visit-card p{font-size:.9rem;color:var(--muted);line-height:1.9}
-.visit-card .hl{color:var(--emerald-700);font-weight:800}
-.hours-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.88rem}
-.hours-row:last-child{border-bottom:none}
-.hours-row span:first-child{color:var(--muted);font-weight:600}
-.hours-row span:last-child{font-weight:800;color:var(--emerald-700)}
+.notice-icon svg{width:26px;height:26px}
+.notice h2{font-size:1.05rem;font-weight:800;color:var(--gold);margin-bottom:2px}
+.notice p{font-size:.88rem;color:var(--muted);font-weight:500}
 
 /* ============ FOOTER ============ */
-.site-footer{background:linear-gradient(160deg,#041C15,#0A4433);color:#fff;padding:56px 0 26px}
-.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:36px;margin-bottom:36px}
+.site-footer{background:linear-gradient(160deg,var(--hero-1),var(--hero-2));color:#fff;padding:50px 0 22px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;margin-bottom:32px}
 .footer-brand .brand-text strong{color:#fff}
-.footer-brand p{color:rgba(255,255,255,.58);font-size:.9rem;margin-top:14px;max-width:42ch}
-.footer-col h4{font-size:.92rem;font-weight:800;margin-bottom:16px;color:var(--gold-light)}
-.footer-col a,.footer-col p{display:block;color:rgba(255,255,255,.64);font-size:.88rem;margin-bottom:9px;transition:color .25s}
-.footer-col a:hover{color:var(--gold-light)}
+.footer-brand p{color:rgba(255,255,255,.6);font-size:.88rem;margin-top:12px;max-width:44ch}
+.footer-col h4{font-size:.9rem;font-weight:800;margin-bottom:14px;color:var(--gold-2)}
+.footer-col a,.footer-col p{display:block;color:rgba(255,255,255,.65);font-size:.86rem;margin-bottom:8px;transition:color .2s}
+.footer-col a:hover{color:var(--gold-2)}
 .footer-bottom{
-  border-top:1px solid rgba(200,169,106,.18);padding-top:20px;
-  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
-  font-size:.82rem;color:rgba(255,255,255,.46);
+  border-top:1px solid rgba(234,211,160,.2);padding-top:18px;
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-size:.8rem;color:rgba(255,255,255,.48);
 }
 
 /* ============ MODAL ============ */
 .modal{
   position:fixed;inset:0;z-index:1000;display:none;
-  align-items:center;justify-content:center;padding:20px;
-  background:rgba(4,28,21,.66);backdrop-filter:blur(8px);
+  align-items:center;justify-content:center;padding:16px;
+  background:rgba(4,12,20,.72);backdrop-filter:blur(8px);
 }
-.modal.open{display:flex;animation:fadeIn .25s var(--ease)}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal.open{display:flex}
 .modal-card{
-  background:#fff;border-radius:24px;width:min(560px,100%);max-height:92vh;overflow-y:auto;
-  box-shadow:var(--shadow-lg);animation:slideUp .35s var(--ease);
-  scrollbar-width:thin;border:1px solid rgba(200,169,106,.35);
+  background:var(--surface);border-radius:22px;width:min(560px,100%);
+  max-height:92vh;overflow-y:auto;
+  box-shadow:var(--shadow-lg);border:1px solid var(--line);
+  scrollbar-width:thin;
 }
-@keyframes slideUp{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
+.modal-card.small{width:min(420px,100%)}
 .modal-head{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
-  padding:22px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2;
-  border-radius:24px 24px 0 0;
+  padding:18px 22px;border-bottom:1px solid var(--line);
+  position:sticky;top:0;background:var(--surface);z-index:2;
+  border-radius:22px 22px 0 0;
 }
-.modal-head h3{font-size:1.06rem;font-weight:800;color:var(--emerald-900)}
+.modal-head h3{font-size:1.02rem;font-weight:800;color:var(--text)}
 .modal-close{
-  width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
-  background:var(--ivory);color:var(--emerald-700);font-size:1.15rem;font-weight:700;
-  transition:all .22s var(--ease);flex-shrink:0;border:1px solid var(--line);
+  width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:var(--surface-2);color:var(--text);font-size:1.2rem;font-weight:700;
+  transition:all .2s var(--ease);flex-shrink:0;border:1px solid var(--line);
 }
-.modal-close:hover{background:#b3261e;color:#fff;transform:rotate(90deg);border-color:transparent}
-.modal-body{padding:24px}
+.modal-close:hover{background:var(--danger);color:#fff;border-color:transparent}
+.modal-body{padding:22px}
+
+/* ============ LIGHTBOX ============ */
+.lightbox-content{
+  position:relative;
+  max-width:min(760px,92vw);
+  max-height:88vh;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:14px;
+  display:flex;flex-direction:column;gap:10px;
+  box-shadow:var(--shadow-lg);
+}
+.lightbox-media{
+  position:relative;flex:1;display:grid;place-items:center;
+  background:var(--surface-2);border-radius:14px;overflow:hidden;
+  min-height:200px;
+}
+.lightbox-media img{max-width:100%;max-height:65vh;object-fit:contain}
+.lightbox-emoji{font-size:7rem;line-height:1;display:none}
+.lightbox-caption{
+  text-align:center;font-weight:700;color:var(--text);
+  font-size:.95rem;padding:4px 0;
+}
+.lightbox-close{
+  position:absolute;top:10px;inset-inline-end:10px;
+  width:38px;height:38px;border-radius:50%;
+  background:var(--surface-2);color:var(--text);
+  border:1px solid var(--line);font-size:1.25rem;z-index:5;
+  display:grid;place-items:center;
+}
+.lightbox-close:hover{background:var(--danger);color:#fff;border-color:transparent}
 
 /* ============ FORM ============ */
-.form-grid{display:flex;flex-direction:column;gap:16px}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-label.lbl{display:flex;flex-direction:column;gap:7px;font-size:.84rem;font-weight:700;color:var(--emerald-900)}
+.form-grid{display:flex;flex-direction:column;gap:14px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label.lbl{display:flex;flex-direction:column;gap:6px;font-size:.82rem;font-weight:700;color:var(--text)}
 label.lbl input,label.lbl select,label.lbl textarea{
-  padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);
-  background:var(--ivory);font-size:.92rem;font-weight:500;
-  transition:all .25s var(--ease);width:100%;
+  padding:11px 13px;border-radius:11px;border:1.5px solid var(--line);
+  background:var(--surface-2);font-size:.9rem;font-weight:500;
+  transition:all .2s var(--ease);width:100%;
 }
 label.lbl input:focus,label.lbl select:focus,label.lbl textarea:focus{
-  outline:none;border-color:var(--gold);background:#fff;box-shadow:0 0 0 4px rgba(200,169,106,.15);
+  outline:none;border-color:var(--gold);background:var(--surface);box-shadow:0 0 0 4px rgba(213,179,110,.14);
 }
-label.lbl textarea{resize:vertical;min-height:78px}
-.barcode-input{display:flex;gap:8px}
-.barcode-input input{flex:1}
+label.lbl textarea{resize:vertical;min-height:70px}
+.barcode-input{display:flex;gap:6px;flex-wrap:wrap}
+.barcode-input input{flex:1;min-width:140px}
 .barcode-input button{
-  padding:0 16px;border-radius:12px;font-size:.82rem;font-weight:800;
-  background:var(--ivory);color:var(--emerald-700);border:1.5px solid var(--line);
-  transition:all .22s var(--ease);white-space:nowrap;
+  padding:0 14px;border-radius:11px;font-size:.78rem;font-weight:800;
+  background:var(--surface-2);color:var(--brand);border:1.5px solid var(--line);
+  transition:all .2s var(--ease);min-height:42px;
 }
-.barcode-input button:hover{background:var(--gold);color:var(--deep);border-color:transparent}
+.barcode-input button:hover{background:var(--gold);color:#1B1408;border-color:transparent}
+.barcode-input button.scan{background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1B1408;border-color:transparent}
 .barcode-preview{
-  padding:14px;border-radius:14px;background:var(--ivory);
-  border:1px dashed rgba(200,169,106,.5);display:grid;place-items:center;min-height:82px;
+  padding:12px;border-radius:12px;background:#F5F8FB;
+  border:1px dashed rgba(0,0,0,.15);display:grid;place-items:center;min-height:74px;
 }
-.barcode-preview svg{width:100%;max-width:300px;height:66px}
-.form-actions{display:flex;gap:10px;margin-top:6px}
+.barcode-preview svg{width:100%;max-width:280px;height:60px}
+.form-actions{display:flex;gap:10px;margin-top:4px}
 .form-actions .btn{flex:1}
+.hint-err{display:none;color:var(--danger);font-size:.8rem;font-weight:700;text-align:center}
+.hint-err.show{display:block}
+.req-note{font-size:.76rem;color:var(--muted);font-weight:600;text-align:center}
+
+.image-uploader{display:flex;flex-direction:column;gap:10px}
+.image-preview-box{
+  width:100%;height:150px;border-radius:12px;
+  background:var(--surface-2);border:1.5px dashed var(--line);
+  display:grid;place-items:center;overflow:hidden;position:relative;
+}
+.image-preview-box img{width:100%;height:100%;object-fit:cover}
+.image-preview-box .placeholder{color:var(--muted);font-size:.82rem;font-weight:600;padding:10px;text-align:center}
+.image-actions{display:flex;gap:8px;flex-wrap:wrap}
+.image-actions .btn{padding:9px 16px;font-size:.82rem;flex:1;min-width:110px}
 
 /* ============ SCANNER ============ */
 #reader{
-  width:100%;border-radius:16px;overflow:hidden;background:#0A4433;min-height:250px;
-  display:grid;place-items:center;color:#fff;
+  width:100%;border-radius:14px;overflow:hidden;background:#0A1622;
+  min-height:250px;display:grid;place-items:center;color:#fff;
 }
-#reader video{border-radius:16px}
-.cam-error{padding:36px 20px;text-align:center;font-size:.9rem;color:rgba(255,255,255,.8)}
-.scan-hint{text-align:center;font-size:.86rem;color:var(--muted);margin-top:14px;font-weight:600}
-.manual{display:flex;gap:8px;margin-top:16px}
+#reader video{border-radius:14px}
+.cam-error{padding:32px 18px;text-align:center;font-size:.88rem;color:rgba(255,255,255,.82);line-height:1.9}
+.scan-hint{text-align:center;font-size:.84rem;color:var(--muted);margin-top:12px;font-weight:600}
+.manual{display:flex;gap:8px;margin-top:14px}
 .manual input{
-  flex:1;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line);
-  background:var(--ivory);font-size:.9rem;text-align:center;letter-spacing:1.2px;font-weight:700;
+  flex:1;padding:11px 13px;border-radius:11px;border:1.5px solid var(--line);
+  background:var(--surface-2);font-size:.88rem;text-align:center;letter-spacing:1px;font-weight:700;
 }
-.manual input:focus{outline:none;border-color:var(--gold);background:#fff}
+.manual input:focus{outline:none;border-color:var(--gold);background:var(--surface)}
 .manual button{
-  padding:0 20px;border-radius:12px;font-weight:800;font-size:.86rem;
-  background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--deep);
+  padding:0 18px;border-radius:11px;font-weight:800;font-size:.84rem;
+  background:linear-gradient(135deg,var(--gold),var(--gold-2));color:#1B1408;
 }
 
 /* ============ ADMIN BAR ============ */
 .admin-bar{
-  position:fixed;bottom:22px;left:50%;z-index:950;
-  display:flex;align-items:center;gap:10px;
-  padding:10px 14px 10px 18px;border-radius:999px;
-  background:linear-gradient(135deg,#041C15,#0A4433);
-  border:1px solid rgba(200,169,106,.55);
-  color:var(--gold-light);font-size:.84rem;font-weight:800;
-  box-shadow:0 18px 44px rgba(0,0,0,.35);
-  transform:translate(-50%,140%);opacity:0;pointer-events:none;
+  position:fixed;bottom:16px;left:50%;z-index:950;
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;
+  padding:8px 12px;border-radius:22px;
+  max-width:min(560px,95vw);
+  background:linear-gradient(135deg,#08192B,#103150);
+  border:1px solid rgba(234,211,160,.55);
+  color:#EAD3A0;font-size:.8rem;font-weight:800;
+  box-shadow:0 18px 44px rgba(0,0,0,.55);
+  transform:translate(-50%,180%);opacity:0;pointer-events:none;
   transition:transform .35s var(--ease),opacity .35s var(--ease);
-  white-space:nowrap;
 }
 .admin-bar.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
-.admin-bar .lock{font-size:1rem}
-.admin-bar .btn.tiny{
-  background:rgba(200,169,106,.15);color:var(--gold-light);
-  border:1px solid rgba(200,169,106,.38);
-}
-.admin-bar .btn.tiny:hover{background:var(--gold);color:var(--deep)}
-.admin-bar .btn.tiny.danger{
-  background:rgba(179,38,30,.22);color:#FFB4AE;
-  border:1px solid rgba(179,38,30,.45);
-}
-.admin-bar .btn.tiny.danger:hover{background:#b3261e;color:#fff}
+.admin-bar .btn.tiny{padding:7px 12px;font-size:.76rem;
+  background:rgba(234,211,160,.16);color:#EAD3A0;border:1px solid rgba(234,211,160,.4)}
+.admin-bar .btn.tiny:hover{background:#EAD3A0;color:#1B1408}
+.admin-bar .btn.tiny.danger{background:rgba(179,38,30,.28);color:#FFB4AE;border-color:rgba(229,103,92,.5)}
+.admin-bar .btn.tiny.danger:hover{background:#B3261E;color:#fff}
 
 /* ============ TOAST ============ */
 .toast-wrap{
-  position:fixed;bottom:26px;inset-inline-start:50%;transform:translateX(50%);
-  z-index:2000;display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none;
+  position:fixed;bottom:24px;inset-inline-start:50%;transform:translateX(50%);
+  z-index:2000;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;
+  max-width:92vw;
 }
 .toast{
-  padding:13px 26px;border-radius:999px;font-size:.88rem;font-weight:700;
-  background:var(--emerald-800);color:#fff;box-shadow:var(--shadow-lg);
-  animation:toastIn .35s var(--ease);display:flex;align-items:center;gap:9px;
-  border:1px solid rgba(200,169,106,.3);
+  padding:12px 22px;border-radius:999px;font-size:.86rem;font-weight:700;
+  background:var(--brand);color:#fff;box-shadow:var(--shadow-lg);
+  border:1px solid rgba(234,211,160,.3);text-align:center;
 }
-.toast.ok{background:linear-gradient(135deg,#0A4433,#1C9673)}
-.toast.warn{background:linear-gradient(135deg,#8a6d1a,#C8A96A)}
-.toast.err{background:linear-gradient(135deg,#8c1d18,#b3261e)}
-@keyframes toastIn{from{opacity:0;transform:translateY(22px) scale(.94)}to{opacity:1;transform:none}}
-
-/* ============ REVEAL ============ */
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.reveal.in{opacity:1;transform:none}
+.toast.ok{background:linear-gradient(135deg,#0F5C45,#1B7A5A);color:#fff}
+.toast.warn{background:linear-gradient(135deg,#8a6d1a,#D5B36E);color:#1B1408}
+.toast.err{background:linear-gradient(135deg,#8c1d18,#B3261E);color:#fff}
 
 /* ============ RESPONSIVE ============ */
 @media(max-width:980px){
-  .hero-inner{grid-template-columns:1fr;gap:36px}
-  .hero-art{height:300px;order:-1}
+  .hero-inner{grid-template-columns:1fr;gap:32px}
+  .hero-art{height:280px}
   .footer-grid{grid-template-columns:1fr 1fr}
-  .nav{display:none}
 }
 @media(max-width:640px){
-  .header-inner{gap:12px;padding:10px 0}
+  .header-inner{gap:8px;padding:8px 0;min-height:60px}
   .brand-text small{display:none}
-  .brand-mark{width:42px;height:42px;font-size:1.2rem}
   .brand-text strong{font-size:1.05rem}
-  .header-actions .btn{padding:9px 15px;font-size:.82rem}
-  .hero{padding:56px 0 66px}
-  .hero-stats{gap:24px}
-  .stat b{font-size:1.35rem}
-  .hero-art{height:240px}
-  .float-card{padding:13px 16px}
-  .float-card span{font-size:1.6rem}
-  .float-card b{font-size:.7rem}
-  .grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
-  .card-media{height:112px}
-  .card-media .emoji{font-size:2.5rem}
+  .brand-logo-wrap{width:44px;height:44px;border-radius:12px}
+  .icon-btn{width:40px;height:40px}
+  .hero{padding:52px 0 60px}
+  .hero h1{font-size:1.75rem}
+  .hero p.lead{font-size:.94rem}
+  .hero-art{height:230px}
+  .hero-card{padding:10px 8px;min-height:80px}
+  .hero-card svg{width:26px;height:26px}
+  .hero-card b{font-size:.68rem}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:14px}
   .card-body{padding:12px}
-  .card-body h3{font-size:.86rem}
+  .card-body h3{font-size:.85rem}
   .price{font-size:1.1rem}
-  .instock{display:none}
-  .barcode-wrap{min-height:52px;padding:6px}
-  .barcode-wrap svg{height:42px}
   .form-row{grid-template-columns:1fr}
-  .footer-grid{grid-template-columns:1fr;gap:26px}
+  .footer-grid{grid-template-columns:1fr;gap:24px}
   .toolbar{padding:12px;gap:10px}
   .field{min-width:100%}
-  .products,.features,.visit{padding:56px 0}
-  .admin-bar{font-size:.78rem;padding:9px 12px;gap:7px;bottom:14px}
+  .products,.features{padding:52px 0}
+  .admin-bar{font-size:.72rem;padding:7px 10px;gap:5px;bottom:10px}
+  .sidebar{width:280px}
+  section{scroll-margin-top:70px}
 }
 </style>
 </head>
@@ -539,31 +630,81 @@ label.lbl textarea{resize:vertical;min-height:78px}
 <!-- ================= HEADER ================= -->
 <header class="site-header" id="siteHeader">
   <div class="container header-inner">
-    <a class="brand" href="#home" id="brandTrigger">
-      <span class="brand-mark">✨</span>
+    <a class="brand" href="#home" aria-label="منظفات السعادة">
+      <span class="brand-logo-wrap">
+        <img id="brandLogo" class="brand-logo" src="ay.jpj" alt="شعار منظفات السعادة">
+        <span class="brand-logo-fallback" aria-hidden="true">✨</span>
+      </span>
       <span class="brand-text">
         <strong>منظفات السعادة</strong>
         <small>منظفات • مستحضرات تجميل</small>
       </span>
     </a>
-    <nav class="nav">
-      <a href="#products">المنتجات</a>
-      <a href="#features">لماذا نحن</a>
-      <a href="#visit">زورونا</a>
-      <a href="#contact">تواصل</a>
-    </nav>
+
     <div class="header-actions admin-only">
-      <button class="btn ghost" id="scanHeaderBtn">📷 مسح باركود</button>
-      <button class="btn primary" id="addHeaderBtn">+ إضافة منتج</button>
+      <button class="btn outline" id="scanHeaderBtn">مسح</button>
+      <button class="btn primary" id="addHeaderBtn">+ منتج</button>
+    </div>
+
+    <div class="header-end">
+      <button class="icon-btn" id="themeBtn" title="تبديل الوضع" aria-label="تبديل الوضع"></button>
+      <button class="icon-btn" id="menuBtn" aria-label="فتح القائمة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
     </div>
   </div>
 </header>
+
+<!-- ================= SIDEBAR (على الشمال) ================= -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<aside class="sidebar" id="sidebar" aria-label="القائمة الرئيسية">
+  <div class="sidebar-head">
+    <span class="brand-logo-wrap">
+      <img class="brand-logo sidebar-logo" src="ay.jpj" alt="شعار">
+      <span class="brand-logo-fallback" aria-hidden="true">✨</span>
+    </span>
+    <div class="sidebar-title">
+      <strong>منظفات السعادة</strong>
+      <small>القائمة الرئيسية</small>
+    </div>
+    <button class="icon-btn" id="sidebarClose" aria-label="إغلاق">×</button>
+  </div>
+
+  <nav class="sidebar-nav" id="sidebarNav">
+    <a href="#home" class="active">
+      <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+      الرئيسية
+    </a>
+    <a href="#products">
+      <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
+      المنتجات
+    </a>
+    <a href="#features">
+      <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+      مميزاتنا
+    </a>
+    <a href="#contact">
+      <span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+      تواصل معنا
+    </a>
+  </nav>
+
+  <div class="sidebar-foot">
+    <p>يومياً 8 ص — 8 م</p>
+    <p>0100 000 0000</p>
+    <p>البيع داخل المحل فقط</p>
+  </div>
+</aside>
 
 <!-- ================= HERO ================= -->
 <section class="hero" id="home">
   <div class="container hero-inner">
     <div class="hero-copy">
-      <span class="pill">المحل مفتوح يومياً من 9 صباحاً حتى 11 مساءً</span>
+      <span class="pill">المحل مفتوح يومياً من 8 صباحاً حتى 8 مساءً</span>
       <h1>كل ما يحتاجه بيتك من <span>منظفات</span> و<span>مستحضرات تجميل</span></h1>
       <p class="lead">
         تشكيلة واسعة ومختارة بعناية من المنظفات المنزلية ومستحضرات التجميل الأصلية.
@@ -571,33 +712,44 @@ label.lbl textarea{resize:vertical;min-height:78px}
       </p>
       <div class="hero-cta">
         <a class="btn primary lg" href="#products">تصفح المنتجات</a>
-        <a class="btn outline lg" href="#visit">معلومات الزيارة</a>
-      </div>
-      <div class="hero-stats">
-        <div class="stat admin-only"><b id="statCount">0</b><span>منتج متوفر</span></div>
-        <div class="stat"><b>5</b><span>تصنيفات رئيسية</span></div>
-        <div class="stat"><b>100%</b><span>منتجات أصلية</span></div>
+        <a class="btn outline lg" href="#features">مميزاتنا</a>
       </div>
     </div>
 
     <div class="hero-art">
-      <div class="orb orb-1"></div>
-      <div class="orb orb-2"></div>
-      <div class="float-card fc-1"><span>🧼</span><b>منظفات</b></div>
-      <div class="float-card fc-2"><span>💄</span><b>تجميل</b></div>
-      <div class="float-card fc-3"><span>🌸</span><b>معطرات</b></div>
-      <div class="float-card fc-4"><span>🧴</span><b>عناية</b></div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= NOTICE ================= -->
-<section class="notice">
-  <div class="container notice-inner">
-    <div class="notice-icon">🚫</div>
-    <div>
-      <h2>البيع داخل المحل فقط — لا يوجد خدمة توصيل</h2>
-      <p>الموقع للاستعراض فقط. تعال زورنا في المحل واختار منتجاتك بنفسك.</p>
+      <div class="hero-art-orb a"></div>
+      <div class="hero-art-orb b"></div>
+      <div class="hero-art-grid">
+        <div class="hero-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="7" y="2" width="10" height="4" rx="1"/>
+            <path d="M5 6h14v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6z"/>
+          </svg>
+          <b>منظفات</b>
+        </div>
+        <div class="hero-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11V7a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4"/>
+            <rect x="7" y="11" width="10" height="10" rx="1"/>
+            <line x1="7" y1="15" x2="17" y2="15"/>
+          </svg>
+          <b>تجميل</b>
+        </div>
+        <div class="hero-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="8" y="9" width="8" height="12" rx="2"/>
+            <path d="M12 9V5"/>
+            <circle cx="12" cy="4" r="1"/>
+          </svg>
+          <b>معطرات</b>
+        </div>
+        <div class="hero-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <b>عناية</b>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -605,91 +757,109 @@ label.lbl textarea{resize:vertical;min-height:78px}
 <!-- ================= PRODUCTS ================= -->
 <section class="products" id="products">
   <div class="container">
-    <div class="section-head reveal">
+    <div class="section-head">
       <span class="eyebrow">معرض المنتجات</span>
       <h2>تصفح تشكيلتنا الكاملة</h2>
-      <p>تصفح المنتجات والأسعار، وتشرفنا زيارتك في المحل.</p>
+      <p>اضغط على صورة أي منتج لمشاهدتها بحجم كامل.</p>
     </div>
 
-    <div class="toolbar reveal">
+    <div class="toolbar">
       <div class="field">
         <input type="text" id="searchInput" placeholder="ابحث باسم المنتج...">
-        <span class="icon">🔍</span>
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </span>
       </div>
 
       <div class="field barcode admin-only">
-        <input type="text" id="barcodeInput" placeholder="اكتب رقم الباركود..." inputmode="numeric">
-        <button class="scan-inline" id="scanSearchBtn" title="مسح الباركود بالكاميرا">📷</button>
+        <input type="text" id="barcodeInput" placeholder="رقم الباركود..." inputmode="numeric">
+        <button class="scan-inline" id="scanSearchBtn" title="مسح الباركود">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
+            <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+            <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
+            <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+            <line x1="7" y1="12" x2="17" y2="12"/>
+          </svg>
+        </button>
       </div>
 
       <button class="btn primary admin-only" id="addBtn">+ إضافة منتج</button>
     </div>
 
-    <div class="chips reveal" id="chips"></div>
-
-    <div class="grid" id="grid" style="margin-top:26px"></div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid" style="margin-top:22px"></div>
   </div>
 </section>
 
 <!-- ================= FEATURES ================= -->
 <section class="features" id="features">
   <div class="container">
-    <div class="section-head reveal">
+    <div class="section-head">
       <span class="eyebrow">لماذا منظفات السعادة؟</span>
       <h2>تجربة تسوق تستحقها</h2>
       <p>نهتم بأدق التفاصيل لنقدم لك أفضل المنتجات وأجمل تجربة داخل المحل.</p>
     </div>
     <div class="features-grid">
-      <div class="feature reveal">
-        <div class="ico">✅</div>
+      <div class="feature">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 6L9 17l-5-5"/>
+          </svg>
+        </div>
         <h3>منتجات أصلية 100%</h3>
         <p>جميع المنتجات مصدرها موردون معتمدون، مع ضمان الجودة والصلاحية.</p>
       </div>
-      <div class="feature reveal">
-        <div class="ico">🏷️</div>
+      <div class="feature">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+            <line x1="7" y1="7" x2="7.01" y2="7"/>
+          </svg>
+        </div>
         <h3>أسعار تنافسية</h3>
         <p>أسعار واضحة ومناسبة للجميع، وعروض دورية على المنتجات الأكثر طلباً.</p>
       </div>
-      <div class="feature reveal">
-        <div class="ico">🤝</div>
-        <h3>خدمة عملاء راقية</h3>
-        <p>فريق المحل جاهز لمساعدتك واقتراح أفضل المنتجات المناسبة لاحتياجك.</p>
-      </div>
-      <div class="feature reveal">
-        <div class="ico">🛍️</div>
+      <div class="feature">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+        </div>
         <h3>تشكيلة متنوعة</h3>
-        <p>منظفات منزلية، مستحضرات تجميل، عناية شخصية، معطرات وأدوات Cleaning.</p>
+        <p>منظفات منزلية، مستحضرات تجميل، عناية شخصية، معطرات وأدوات منزلية.</p>
+      </div>
+      <div class="feature">
+        <div class="ico">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+        </div>
+        <h3>موقع مميز وسهل الوصول</h3>
+        <p>عند الملعب، بجوار المدرسة الإعدادية وقهوة حمام — في قلب المنطقة.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= VISIT ================= -->
-<section class="visit" id="visit">
-  <div class="container">
-    <div class="section-head reveal">
-      <span class="eyebrow">زورونا</span>
-      <h2>نحن في انتظارك</h2>
-      <p>البيع داخل المحل فقط — لا يوجد توصيل. تشرفنا زيارتك في أي وقت.</p>
+<!-- ================= BOTTOM NOTICE ================= -->
+<section class="notice">
+  <div class="container notice-inner">
+    <div class="notice-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+      </svg>
     </div>
-    <div class="visit-grid">
-      <div class="visit-card reveal">
-        <div class="ico">📍</div>
-        <h3>العنوان</h3>
-        <p>شارع السعادة الرئيسي<br>بجوار البنك الأهلي — الدور الأرضي<br><span class="hl">مفتوح للزيارة يومياً</span></p>
-      </div>
-      <div class="visit-card reveal">
-        <div class="ico">🕒</div>
-        <h3>مواعيد العمل</h3>
-        <div class="hours-row"><span>السبت — الخميس</span><span>9:00 ص — 11:00 م</span></div>
-        <div class="hours-row"><span>الجمعة</span><span>2:00 م — 11:00 م</span></div>
-        <div class="hours-row"><span>العطلات الرسمية</span><span>حسب الإعلان</span></div>
-      </div>
-      <div class="visit-card reveal">
-        <div class="ico">📞</div>
-        <h3>تواصل معنا</h3>
-        <p>للاستفسار عن توفر أي منتج:<br><span class="hl">0100 000 0000</span><br>أو راسلنا على واتساب.</p>
-      </div>
+    <div>
+      <h2>البيع داخل المحل فقط — لا يوجد خدمة توصيل</h2>
+      <p>الموقع للاستعراض فقط. تعال زورنا في المحل واختار منتجاتك بنفسك.</p>
     </div>
   </div>
 </section>
@@ -700,7 +870,10 @@ label.lbl textarea{resize:vertical;min-height:78px}
     <div class="footer-grid">
       <div class="footer-brand">
         <div class="brand">
-          <span class="brand-mark">✨</span>
+          <span class="brand-logo-wrap">
+            <img class="brand-logo footer-logo" src="ay.jpj" alt="شعار منظفات السعادة">
+            <span class="brand-logo-fallback" aria-hidden="true">✨</span>
+          </span>
           <span class="brand-text"><strong>منظفات السعادة</strong></span>
         </div>
         <p>محل متخصص في المنظفات المنزلية ومستحضرات التجميل. البيع داخل المحل فقط، ولا يوجد خدمة توصيل.</p>
@@ -708,14 +881,13 @@ label.lbl textarea{resize:vertical;min-height:78px}
       <div class="footer-col">
         <h4>روابط سريعة</h4>
         <a href="#products">المنتجات</a>
-        <a href="#features">لماذا نحن</a>
-        <a href="#visit">زورونا</a>
+        <a href="#features">مميزاتنا</a>
       </div>
       <div class="footer-col">
         <h4>تواصل</h4>
-        <p>📞 0100 000 0000</p>
-        <p>📍 شارع السعادة الرئيسي</p>
-        <p>🕒 يومياً 9 ص — 11 م</p>
+        <p>0100 000 0000</p>
+        <p>عند الملعب — بجوار المدرسة الإعدادية وقهوة حمام</p>
+        <p>يومياً 8 ص — 8 م</p>
       </div>
     </div>
     <div class="footer-bottom">
@@ -727,17 +899,38 @@ label.lbl textarea{resize:vertical;min-height:78px}
 
 <!-- ================= ADMIN BAR ================= -->
 <div class="admin-bar" id="adminBar">
-  <span class="lock">🔐</span>
-  <span>وضع الإدارة مفعل</span>
   <button class="btn tiny" id="adminAddBtn">+ منتج</button>
+  <button class="btn tiny" id="adminScanBtn">مسح</button>
   <button class="btn tiny danger" id="adminExitBtn">إيقاف</button>
+</div>
+
+<!-- ================= MODAL: PASSWORD ================= -->
+<div class="modal" id="passwordModal">
+  <div class="modal-card small">
+    <div class="modal-head">
+      <h3>الدخول إلى لوحة الإدارة</h3>
+      <button class="modal-close" data-close="passwordModal">×</button>
+    </div>
+    <div class="modal-body">
+      <form id="adminPassForm" class="form-grid" autocomplete="off">
+        <label class="lbl">كلمة السر
+          <input type="password" id="adminPass" inputmode="numeric" placeholder="••••" autocomplete="off">
+        </label>
+        <p class="hint-err" id="adminPassError">كلمة السر غير صحيحة، حاول مرة أخرى.</p>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">دخول</button>
+          <button type="button" class="btn ghost" data-close="passwordModal">إلغاء</button>
+        </div>
+      </form>
+    </div>
+  </div>
 </div>
 
 <!-- ================= MODAL: SCANNER ================= -->
 <div class="modal" id="scannerModal">
   <div class="modal-card">
     <div class="modal-head">
-      <h3>📷 مسح الباركود بالكاميرا</h3>
+      <h3>مسح الباركود بالكاميرا</h3>
       <button class="modal-close" data-close="scannerModal">×</button>
     </div>
     <div class="modal-body">
@@ -751,6 +944,18 @@ label.lbl textarea{resize:vertical;min-height:78px}
   </div>
 </div>
 
+<!-- ================= MODAL: LIGHTBOX ================= -->
+<div class="modal" id="lightboxModal">
+  <div class="lightbox-content">
+    <button class="lightbox-close" data-close="lightboxModal">×</button>
+    <div class="lightbox-media">
+      <img id="lightboxImg" src="" alt="">
+      <div id="lightboxEmoji" class="lightbox-emoji">🧴</div>
+    </div>
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+</div>
+
 <!-- ================= MODAL: PRODUCT FORM ================= -->
 <div class="modal" id="productModal">
   <div class="modal-card">
@@ -761,8 +966,9 @@ label.lbl textarea{resize:vertical;min-height:78px}
     <div class="modal-body">
       <form id="productForm" class="form-grid" autocomplete="off">
         <input type="hidden" id="f_id">
+        <input type="hidden" id="f_image_data">
 
-        <label class="lbl">اسم المنتج
+        <label class="lbl">اسم المنتج *
           <input type="text" id="f_name" required placeholder="مثال: سائل غسيل الأطباق بالليمون">
         </label>
 
@@ -770,7 +976,7 @@ label.lbl textarea{resize:vertical;min-height:78px}
           <label class="lbl">التصنيف
             <select id="f_cat" required></select>
           </label>
-          <label class="lbl">السعر (ج.م)
+          <label class="lbl">السعر (ج.م) *
             <input type="number" id="f_price" min="0" step="0.5" required placeholder="0.00">
           </label>
         </div>
@@ -779,16 +985,16 @@ label.lbl textarea{resize:vertical;min-height:78px}
           <label class="lbl">الوحدة / الحجم
             <input type="text" id="f_unit" placeholder="زجاجة 1 لتر">
           </label>
-          <label class="lbl">الأيقونة (إيموجي)
+          <label class="lbl">أيقونة احتياطية
             <input type="text" id="f_emoji" maxlength="4" placeholder="🧴">
           </label>
         </div>
 
-        <label class="lbl">الباركود
+        <label class="lbl">الباركود *
           <div class="barcode-input">
             <input type="text" id="f_barcode" required inputmode="numeric" placeholder="6220000000000">
             <button type="button" id="genBarcodeBtn">توليد</button>
-            <button type="button" id="scanForAddBtn">مسح</button>
+            <button type="button" class="scan" id="scanForAddBtn">مسح</button>
           </div>
         </label>
 
@@ -800,8 +1006,25 @@ label.lbl textarea{resize:vertical;min-height:78px}
           <textarea id="f_desc" placeholder="وصف قصير للمنتج..."></textarea>
         </label>
 
+        <div class="lbl">صورة المنتج (اختياري)
+          <div class="image-uploader">
+            <div class="image-preview-box" id="imagePreviewBox">
+              <span class="placeholder" id="imagePreviewText">لا توجد صورة</span>
+            </div>
+            <div class="image-actions">
+              <button type="button" class="btn ghost" id="pickImageBtn">اختر من الملفات</button>
+              <button type="button" class="btn ghost" id="cameraImageBtn">التقط صورة</button>
+              <button type="button" class="btn tiny danger" id="clearImageBtn" style="display:none">إزالة</button>
+            </div>
+            <input type="file" id="f_image_file" accept="image/*" hidden>
+            <input type="file" id="f_image_camera" accept="image/*" capture="environment" hidden>
+          </div>
+        </div>
+
+        <p class="req-note">الحقول المميزة بـ * مطلوبة (الاسم، السعر، الباركود)</p>
+
         <div class="form-actions">
-          <button type="submit" class="btn primary">💾 حفظ المنتج</button>
+          <button type="submit" class="btn primary">حفظ المنتج</button>
           <button type="button" class="btn ghost" data-close="productModal">إلغاء</button>
         </div>
       </form>
@@ -812,555 +1035,742 @@ label.lbl textarea{resize:vertical;min-height:78px}
 <div class="toast-wrap" id="toastWrap"></div>
 
 <script>
-/* =========================================================
-   منظفات السعادة — منطق الموقع
-   ========================================================= */
+(function(){
+  'use strict';
 
-/* ---------- 0) المفتاح السري (4753) ---------- */
-const SECRET = String.fromCharCode(52, 55, 53, 51); // 4753
-let isAdmin = false;
+  const $ = id => document.getElementById(id);
+  const SECRET = '4753';
+  const STORAGE_KEY = 'saada_products_v6';
+  const THEME_KEY = 'saada_theme';
 
-/* ---------- 1) البيانات الافتراضية ---------- */
-const DEFAULT_PRODUCTS = [
-  {id:'p1', name:'سائل غسيل الأطباق بالليمون', cat:'منظفات', price:45, unit:'زجاجة 1 لتر', barcode:'6221000000101', emoji:'🍋', desc:'سائل مركز يزيل الدهون بفعالية ويترك رائحة ليمون منعشة.'},
-  {id:'p2', name:'مسحوق غسيل أوتوماتيك 5 كجم', cat:'منظفات', price:210, unit:'كيس 5 كجم', barcode:'6221000000102', emoji:'🧺', desc:'مسحوق عالي الجودة يناسب الغسالات الأوتوماتيكية.'},
-  {id:'p3', name:'كلور أبيض معطر', cat:'منظفات', price:28, unit:'زجاجة 1 لتر', barcode:'6221000000103', emoji:'🧴', desc:'مبيض ومطهر متعدد الاستخدامات برائحة منعشة.'},
-  {id:'p4', name:'منظف زجاج بالرش', cat:'منظفات', price:35, unit:'بخاخ 500 مل', barcode:'6221000000104', emoji:'🪟', desc:'ينظف الزجاج والمرايا بدون خطوط.'},
-  {id:'p5', name:'مزيل دهون للمطبخ', cat:'منظفات', price:52, unit:'بخاخ 750 مل', barcode:'6221000000105', emoji:'🍳', desc:'يزيل الدهون المستعصية من الأسطح والبوتاجاز.'},
-  {id:'p6', name:'معطر أرضيات باللافندر', cat:'معطرات', price:38, unit:'زجاجة 1 لتر', barcode:'6221000000106', emoji:'💜', desc:'معطر أرضيات برائحة اللافندر تدوم طويلاً.'},
-  {id:'p7', name:'معطر جو بخاخ', cat:'معطرات', price:42, unit:'بخاخ 400 مل', barcode:'6221000000107', emoji:'🌸', desc:'معطر جو برائحة الزهور الطبيعية.'},
-  {id:'p8', name:'كريم أساس سائل', cat:'مستحضرات تجميل', price:180, unit:'عبوة 30 مل', barcode:'6221000000108', emoji:'💄', desc:'كريم أساس بتركيبة خفيفة وتغطية طبيعية.'},
-  {id:'p9', name:'أحمر شفاه مطفي', cat:'مستحضرات تجميل', price:95, unit:'أنبوب', barcode:'6221000000109', emoji:'💋', desc:'أحمر شفاه بلمسة مطفية وثبات طويل.'},
-  {id:'p10', name:'مجموعة ظلال عيون', cat:'مستحضرات تجميل', price:240, unit:'باليت 12 لون', barcode:'6221000000110', emoji:'🎨', desc:'باليت ظلال بألوان متنوعة وثبات عالي.'},
-  {id:'p11', name:'شامبو للشعر الجاف', cat:'عناية شخصية', price:88, unit:'زجاجة 400 مل', barcode:'6221000000111', emoji:'🧴', desc:'شامبو مرطب يناسب الشعر الجاف والمتقصف.'},
-  {id:'p12', name:'بلسم مرطب', cat:'عناية شخصية', price:82, unit:'زجاجة 400 مل', barcode:'6221000000112', emoji:'🧖', desc:'بلسم يومي لفك التشابك ونعومة الشعر.'},
-  {id:'p13', name:'صابون سائل لليدين', cat:'عناية شخصية', price:32, unit:'عبوة 500 مل', barcode:'6221000000113', emoji:'🧼', desc:'صابون لطيف على البشرة بفيتامين E.'},
-  {id:'p14', name:'إسفنجة تنظيف متعددة', cat:'أدوات ومستلزمات', price:15, unit:'قطعة', barcode:'6221000000114', emoji:'🧽', desc:'إسفنجة مزدوجة الوجه لتنظيف الأواني.'},
-  {id:'p15', name:'ممسحة ميكروفايبر', cat:'أدوات ومستلزمات', price:65, unit:'قطعة', barcode:'6221000000115', emoji:'🧹', desc:'ممسحة فائقة الامتصاص قابلة للغسل.'}
-];
+  const SUN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+  const MOON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
 
-const CATEGORIES = ['الكل','منظفات','مستحضرات تجميل','عناية شخصية','معطرات','أدوات ومستلزمات'];
-const FORM_CATS  = ['منظفات','مستحضرات تجميل','عناية شخصية','معطرات','أدوات ومستلزمات'];
+  const DEFAULT_PRODUCTS = [
+    {id:'p1', name:'سائل غسيل الأطباق بالليمون', cat:'منظفات', price:45, unit:'زجاجة 1 لتر', barcode:'6221000000101', emoji:'🍋', desc:'سائل مركز يزيل الدهون بفعالية ويترك رائحة ليمون منعشة.'},
+    {id:'p2', name:'مسحوق غسيل أوتوماتيك 5 كجم', cat:'منظفات', price:210, unit:'كيس 5 كجم', barcode:'6221000000102', emoji:'🧺', desc:'مسحوق عالي الجودة يناسب الغسالات الأوتوماتيكية.'},
+    {id:'p3', name:'كلور أبيض معطر', cat:'منظفات', price:28, unit:'زجاجة 1 لتر', barcode:'6221000000103', emoji:'🧴', desc:'مبيض ومطهر متعدد الاستخدامات برائحة منعشة.'},
+    {id:'p4', name:'منظف زجاج بالرش', cat:'منظفات', price:35, unit:'بخاخ 500 مل', barcode:'6221000000104', emoji:'🪟', desc:'ينظف الزجاج والمرايا بدون خطوط.'},
+    {id:'p5', name:'مزيل دهون للمطبخ', cat:'منظفات', price:52, unit:'بخاخ 750 مل', barcode:'6221000000105', emoji:'🍳', desc:'يزيل الدهون المستعصية من الأسطح والبوتاجاز.'},
+    {id:'p6', name:'معطر أرضيات باللافندر', cat:'معطرات', price:38, unit:'زجاجة 1 لتر', barcode:'6221000000106', emoji:'💜', desc:'معطر أرضيات برائحة اللافندر تدوم طويلاً.'},
+    {id:'p7', name:'معطر جو بخاخ', cat:'معطرات', price:42, unit:'بخاخ 400 مل', barcode:'6221000000107', emoji:'🌸', desc:'معطر جو برائحة الزهور الطبيعية.'},
+    {id:'p8', name:'كريم أساس سائل', cat:'مستحضرات تجميل', price:180, unit:'عبوة 30 مل', barcode:'6221000000108', emoji:'💄', desc:'كريم أساس بتركيبة خفيفة وتغطية طبيعية.'},
+    {id:'p9', name:'أحمر شفاه مطفي', cat:'مستحضرات تجميل', price:95, unit:'أنبوب', barcode:'6221000000109', emoji:'💋', desc:'أحمر شفاه بلمسة مطفية وثبات طويل.'},
+    {id:'p10', name:'مجموعة ظلال عيون', cat:'مستحضرات تجميل', price:240, unit:'باليت 12 لون', barcode:'6221000000110', emoji:'🎨', desc:'باليت ظلال بألوان متنوعة وثبات عالي.'},
+    {id:'p11', name:'شامبو للشعر الجاف', cat:'عناية شخصية', price:88, unit:'زجاجة 400 مل', barcode:'6221000000111', emoji:'🧴', desc:'شامبو مرطب يناسب الشعر الجاف والمتقصف.'},
+    {id:'p12', name:'بلسم مرطب', cat:'عناية شخصية', price:82, unit:'زجاجة 400 مل', barcode:'6221000000112', emoji:'🧖', desc:'بلسم يومي لفك التشابك ونعومة الشعر.'},
+    {id:'p13', name:'صابون سائل لليدين', cat:'عناية شخصية', price:32, unit:'عبوة 500 مل', barcode:'6221000000113', emoji:'🧼', desc:'صابون لطيف على البشرة بفيتامين E.'},
+    {id:'p14', name:'إسفنجة تنظيف متعددة', cat:'أدوات ومستلزمات', price:15, unit:'قطعة', barcode:'6221000000114', emoji:'🧽', desc:'إسفنجة مزدوجة الوجه لتنظيف الأواني.'},
+    {id:'p15', name:'ممسحة ميكروفايبر', cat:'أدوات ومستلزمات', price:65, unit:'قطعة', barcode:'6221000000115', emoji:'🧹', desc:'ممسحة فائقة الامتصاص قابلة للغسل.'}
+  ];
 
-const CAT_GRADIENT = {
-  'منظفات':            'linear-gradient(135deg,#E3F1EA,#B9DDCC)',
-  'مستحضرات تجميل':    'linear-gradient(135deg,#F8E9EE,#EBC3D2)',
-  'عناية شخصية':       'linear-gradient(135deg,#E8F0F8,#C5D9EC)',
-  'معطرات':            'linear-gradient(135deg,#F0E9F8,#D8C6EC)',
-  'أدوات ومستلزمات':   'linear-gradient(135deg,#F7EFE0,#E8D3AE)'
-};
+  const CATEGORIES = ['الكل','منظفات','مستحضرات تجميل','عناية شخصية','معطرات','أدوات ومستلزمات'];
+  const FORM_CATS  = ['منظفات','مستحضرات تجميل','عناية شخصية','معطرات','أدوات ومستلزمات'];
 
-/* ---------- 2) الحالة ---------- */
-const STORAGE_KEY = 'saada_products_v2';
-let products = [];
-let activeCat = 'الكل';
-let query = '';
-let barcodeQuery = '';
-
-/* ---------- 3) أدوات مساعدة ---------- */
-const $ = (id) => document.getElementById(id);
-
-function toast(msg, type = 'ok') {
-  const wrap = $('toastWrap');
-  const el = document.createElement('div');
-  el.className = 'toast ' + type;
-  el.textContent = msg;
-  wrap.appendChild(el);
-  setTimeout(() => {
-    el.style.transition = 'opacity .3s, transform .3s';
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(14px)';
-    setTimeout(() => el.remove(), 320);
-  }, 2200);
-}
-
-function clone(o){ return JSON.parse(JSON.stringify(o)); }
-
-function loadProducts() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed) && parsed.length) return parsed;
-    }
-  } catch (e) {}
-  return clone(DEFAULT_PRODUCTS);
-}
-
-function saveProducts() {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(products)); } catch (e) {}
-}
-
-function renderBarcode(svgEl, code, opts = {}) {
-  if (!svgEl) return;
-  const { width = 1.15, height = 40, fontSize = 12 } = opts;
-  try {
-    if (typeof JsBarcode === 'undefined') throw new Error('no lib');
-    JsBarcode(svgEl, code, {
-      format: 'CODE128',
-      width, height,
-      displayValue: true,
-      fontSize,
-      margin: 4,
-      lineColor: '#10201A',
-      background: 'transparent',
-      font: 'Cairo, sans-serif',
-      textMargin: 2
-    });
-  } catch (e) {
-    const parent = svgEl.parentElement;
-    if (parent) {
-      svgEl.remove();
-      const span = document.createElement('span');
-      span.className = 'barcode-fallback';
-      span.textContent = code;
-      parent.appendChild(span);
-    }
-  }
-}
-
-function generateBarcode() {
-  let code = '622';
-  for (let i = 0; i < 9; i++) code += Math.floor(Math.random() * 10);
-  return code;
-}
-
-/* ---------- 4) الرسم ---------- */
-function renderChips() {
-  const box = $('chips');
-  box.innerHTML = CATEGORIES.map(c => {
-    const count = c === 'الكل' ? products.length : products.filter(p => p.cat === c).length;
-    return `<button class="chip ${c === activeCat ? 'active' : ''}" data-cat="${c}">
-      ${c} <span style="opacity:.7">(${count})</span>
-    </button>`;
-  }).join('');
-}
-
-function renderProducts() {
-  const grid = $('grid');
-  const q = query.trim().toLowerCase();
-  const bq = barcodeQuery.trim();
-  const admin = isAdmin;
-
-  const list = products.filter(p => {
-    const matchCat = activeCat === 'الكل' || p.cat === activeCat;
-    const matchQ = !q ||
-      (p.name || '').toLowerCase().includes(q) ||
-      (p.desc || '').toLowerCase().includes(q) ||
-      (p.barcode || '').includes(q);
-    const matchB = !bq || (p.barcode || '').includes(bq);
-    return matchCat && matchQ && matchB;
-  });
-
-  if (!list.length) {
-    grid.innerHTML = `
-      <div class="empty">
-        <span>🔍</span>
-        <h3>لا توجد منتجات مطابقة</h3>
-        <p>جرّب تعديل كلمة البحث أو اختيار تصنيف آخر.</p>
-      </div>`;
-    updateStats();
-    return;
-  }
-
-  grid.innerHTML = list.map((p, i) => `
-    <article class="card" style="animation-delay:${Math.min(i * 40, 320)}ms">
-      <div class="card-media" style="background:${CAT_GRADIENT[p.cat] || CAT_GRADIENT['منظفات']}">
-        <span class="emoji">${p.emoji || '🧴'}</span>
-        <span class="cat-tag">${p.cat}</span>
-      </div>
-      <div class="card-body">
-        <h3>${escapeHtml(p.name)}</h3>
-        <p class="unit">${escapeHtml(p.unit || '')}</p>
-        <div class="price-row">
-          <span class="price">${p.price} <small>ج.م</small></span>
-          <span class="instock">متوفر بالمحل</span>
-        </div>
-
-        ${admin ? `
-        <div class="barcode-wrap">
-          <svg class="barcode-svg" data-code="${p.barcode}"></svg>
-        </div>
-        <div class="card-actions">
-          <button class="btn tiny" data-edit="${p.id}">✏️ تعديل</button>
-          <button class="btn tiny danger" data-delete="${p.id}">🗑 حذف</button>
-        </div>` : ''}
-      </div>
-    </article>
-  `).join('');
-
-  if (admin) {
-    grid.querySelectorAll('.barcode-svg').forEach(svg => {
-      renderBarcode(svg, svg.dataset.code, { width: 1.05, height: 34, fontSize: 11 });
-    });
-  }
-
-  updateStats();
-}
-
-function escapeHtml(str) {
-  return String(str ?? '').replace(/[&<>"']/g, s => ({
-    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-  }[s]));
-}
-
-function updateStats() {
-  const el = $('statCount');
-  if (el) el.textContent = products.length;
-}
-
-/* ---------- 5) المودالات ---------- */
-function openModal(id) {
-  $(id).classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-function closeModal(id) {
-  $(id).classList.remove('open');
-  if (!document.querySelector('.modal.open')) document.body.style.overflow = '';
-  if (id === 'scannerModal') stopScanner();
-}
-
-document.querySelectorAll('[data-close]').forEach(btn => {
-  btn.addEventListener('click', () => closeModal(btn.dataset.close));
-});
-document.querySelectorAll('.modal').forEach(m => {
-  m.addEventListener('click', e => { if (e.target === m) closeModal(m.id); });
-});
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-    const open = document.querySelector('.modal.open');
-    if (open) closeModal(open.id);
-  }
-});
-
-/* ---------- 6) نموذج المنتج ---------- */
-function fillCategorySelect() {
-  $('f_cat').innerHTML = FORM_CATS.map(c => `<option value="${c}">${c}</option>`).join('');
-}
-
-function updatePreview() {
-  const code = $('f_barcode').value.trim();
-  const svg = $('previewBarcode');
-  if (!code) { svg.innerHTML = ''; return; }
-  const parent = svg.parentElement;
-  const fresh = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  fresh.setAttribute('id', 'previewBarcode');
-  parent.innerHTML = '';
-  parent.appendChild(fresh);
-  renderBarcode(fresh, code, { width: 1.4, height: 48, fontSize: 13 });
-}
-
-function openProductModal(id = null) {
-  if (!isAdmin) return;
-  $('productForm').reset();
-  $('f_id').value = '';
-  $('modalTitle').textContent = 'إضافة منتج جديد';
-  $('previewBarcode').innerHTML = '';
-
-  if (id) {
-    const p = products.find(x => x.id === id);
-    if (p) {
-      $('modalTitle').textContent = 'تعديل المنتج';
-      $('f_id').value = p.id;
-      $('f_name').value = p.name;
-      $('f_cat').value = p.cat;
-      $('f_price').value = p.price;
-      $('f_unit').value = p.unit || '';
-      $('f_emoji').value = p.emoji || '';
-      $('f_barcode').value = p.barcode || '';
-      $('f_desc').value = p.desc || '';
-    }
-  } else {
-    $('f_barcode').value = generateBarcode();
-  }
-
-  openModal('productModal');
-  setTimeout(updatePreview, 60);
-}
-
-$('productForm').addEventListener('submit', e => {
-  e.preventDefault();
-  if (!isAdmin) return;
-
-  const id = $('f_id').value;
-  const data = {
-    name: $('f_name').value.trim(),
-    cat: $('f_cat').value,
-    price: parseFloat($('f_price').value) || 0,
-    unit: $('f_unit').value.trim(),
-    emoji: $('f_emoji').value.trim() || '🧴',
-    barcode: $('f_barcode').value.trim(),
-    desc: $('f_desc').value.trim()
+  const CAT_GRADIENT = {
+    'منظفات':          'linear-gradient(135deg,#132130,#1B2E41)',
+    'مستحضرات تجميل':  'linear-gradient(135deg,#221A2A,#33263F)',
+    'عناية شخصية':     'linear-gradient(135deg,#12232E,#1A3442)',
+    'معطرات':          'linear-gradient(135deg,#241C2E,#37294A)',
+    'أدوات ومستلزمات': 'linear-gradient(135deg,#1E2416,#2E3522)'
   };
 
-  if (!data.name || !data.barcode) { toast('الاسم والباركود مطلوبان', 'err'); return; }
+  let products = [];
+  let activeCat = 'الكل';
+  let query = '';
+  let barcodeQuery = '';
+  let isAdmin = false;
+  let scanner = null;
+  let scanMode = 'search';
 
-  const dup = products.find(p => p.barcode === data.barcode && p.id !== id);
-  if (dup) { toast('هذا الباركود مستخدم لمنتج آخر', 'warn'); return; }
-
-  if (id) {
-    const idx = products.findIndex(p => p.id === id);
-    if (idx > -1) products[idx] = { ...products[idx], ...data };
-    toast('تم تحديث المنتج بنجاح ✅');
-  } else {
-    products.unshift({ id: 'p' + Date.now(), ...data });
-    toast('تمت إضافة المنتج بنجاح ✅');
+  /* ---------- أدوات ---------- */
+  function toast(msg, type){
+    const wrap = $('toastWrap');
+    const el = document.createElement('div');
+    el.className = 'toast ' + (type || 'ok');
+    el.textContent = msg;
+    wrap.appendChild(el);
+    setTimeout(function(){
+      el.style.transition = 'opacity .3s';
+      el.style.opacity = '0';
+      setTimeout(function(){ el.remove(); }, 320);
+    }, 2200);
   }
 
-  saveProducts();
-  renderChips();
-  renderProducts();
-  closeModal('productModal');
-});
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
 
-$('genBarcodeBtn').addEventListener('click', () => {
-  $('f_barcode').value = generateBarcode();
-  updatePreview();
-});
-
-$('f_barcode').addEventListener('input', updatePreview);
-
-/* ---------- 7) الماسح الضوئي ---------- */
-let scanner = null;
-let scanMode = 'search';
-
-function stopScanner() {
-  if (!scanner) return;
-  try {
-    scanner.stop().then(() => {
-      try { scanner.clear(); } catch (e) {}
-      scanner = null;
-    }).catch(() => { scanner = null; });
-  } catch (e) { scanner = null; }
-}
-
-function openScanner(mode) {
-  if (!isAdmin) return;
-  scanMode = mode;
-  $('manualCode').value = '';
-  $('reader').innerHTML = '<div class="cam-error">جارٍ تشغيل الكاميرا...</div>';
-  openModal('scannerModal');
-  startCamera();
-}
-
-function startCamera() {
-  if (typeof Html5Qrcode === 'undefined') {
-    $('reader').innerHTML = '<div class="cam-error">مكتبة الماسح غير متاحة.<br>استخدم الإدخال اليدوي بالأسفل.</div>';
-    return;
-  }
-  const readerEl = $('reader');
-  try {
-    scanner = new Html5Qrcode('reader');
-    scanner.start(
-      { facingMode: 'environment' },
-      { fps: 10, qrbox: { width: 260, height: 150 }, aspectRatio: 1.6 },
-      (decodedText) => onScanSuccess(decodedText),
-      () => {}
-    ).catch(() => {
-      readerEl.innerHTML = '<div class="cam-error">تعذر الوصول إلى الكاميرا.<br>تأكد من منح الإذن أو استخدم الإدخال اليدوي.</div>';
+  function escapeHtml(str){
+    return String(str == null ? '' : str).replace(/[&<>"']/g, function(s){
+      return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[s];
     });
-  } catch (e) {
-    readerEl.innerHTML = '<div class="cam-error">تعذر تشغيل الكاميرا.<br>استخدم الإدخال اليدوي.</div>';
-  }
-}
-
-function onScanSuccess(code) {
-  code = String(code).trim();
-  if (!code) return;
-
-  if (scanMode === 'add') {
-    stopScanner();
-    closeModal('scannerModal');
-    const barcodeField = $('f_barcode');
-    barcodeField.value = code;
-    updatePreview();
-    if (!$('productModal').classList.contains('open')) openProductModal();
-    toast('تم قراءة الباركود: ' + code);
-    return;
   }
 
-  stopScanner();
-  closeModal('scannerModal');
-  $('barcodeInput').value = code;
-  barcodeQuery = code;
-  query = '';
-  $('searchInput').value = '';
-  renderProducts();
-
-  const found = products.find(p => p.barcode === code);
-  if (found) {
-    toast('تم العثور على: ' + found.name);
-    setTimeout(() => {
-      const card = document.querySelector(`[data-edit="${found.id}"]`);
-      if (card) card.closest('.card').scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, 200);
-  } else {
-    toast('لا يوجد منتج بهذا الباركود — يمكنك إضافته', 'warn');
-  }
-}
-
-$('manualGo').addEventListener('click', () => {
-  const code = $('manualCode').value.trim();
-  if (!code) { toast('اكتب رقم الباركود', 'warn'); return; }
-  onScanSuccess(code);
-});
-
-$('manualCode').addEventListener('keydown', e => {
-  if (e.key === 'Enter') { e.preventDefault(); $('manualGo').click(); }
-});
-
-/* ---------- 8) وضع الإدارة ---------- */
-function setAdmin(v) {
-  isAdmin = !!v;
-  document.body.classList.toggle('admin-mode', isAdmin);
-  $('adminBar').classList.toggle('show', isAdmin);
-
-  if (!isAdmin) {
-    document.querySelectorAll('.modal.open').forEach(m => closeModal(m.id));
+  function normalizeArabic(s){
+    return String(s || '')
+      .replace(/[\u064B-\u0652\u0640]/g, '')
+      .replace(/[أإآ]/g, 'ا')
+      .replace(/ى/g, 'ي')
+      .replace(/ة/g, 'ه')
+      .trim()
+      .toLowerCase();
   }
 
-  renderProducts();
-
-  if (isAdmin) toast('تم تفعيل وضع الإدارة 🔐', 'ok');
-  else toast('تم إيقاف وضع الإدارة', 'warn');
-}
-
-function toggleAdmin() {
-  setAdmin(!isAdmin);
-}
-
-/* إدخال الكود السري بالكتابة: 4753 */
-let keyBuffer = '';
-document.addEventListener('keydown', (e) => {
-  if (e.ctrlKey || e.metaKey || e.altKey) return;
-  const t = e.target;
-  if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
-
-  if (e.key.length === 1 && /[0-9]/.test(e.key)) {
-    keyBuffer = (keyBuffer + e.key).slice(-SECRET.length);
-    if (keyBuffer === SECRET) {
-      keyBuffer = '';
-      toggleAdmin();
-    }
-  } else if (e.key.length === 1) {
-    keyBuffer = '';
+  function loadProducts(){
+    try{
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(raw){
+        const parsed = JSON.parse(raw);
+        if(Array.isArray(parsed) && parsed.length) return parsed;
+      }
+    }catch(e){}
+    return clone(DEFAULT_PRODUCTS);
   }
-});
 
-/* دخول سريع عبر الرابط: #4753 */
-if (location.hash === '#' + SECRET) {
-  setAdmin(true);
-}
-
-/* ضغط مطول على اللوجو (للموبايل) */
-let pressTimer = null;
-let longPressFired = false;
-const brandTrigger = $('brandTrigger');
-
-brandTrigger.addEventListener('pointerdown', (e) => {
-  if (e.button !== undefined && e.button !== 0) return;
-  longPressFired = false;
-  pressTimer = setTimeout(() => {
-    longPressFired = true;
-    toggleAdmin();
-  }, 1100);
-});
-
-['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => {
-  brandTrigger.addEventListener(ev, () => clearTimeout(pressTimer));
-});
-
-brandTrigger.addEventListener('click', (e) => {
-  if (longPressFired) {
-    e.preventDefault();
-    longPressFired = false;
-  }
-});
-
-$('adminAddBtn').addEventListener('click', () => openProductModal());
-$('adminExitBtn').addEventListener('click', () => setAdmin(false));
-
-/* ---------- 9) ربط الأحداث ---------- */
-$('addBtn').addEventListener('click', () => openProductModal());
-$('addHeaderBtn').addEventListener('click', () => openProductModal());
-$('scanHeaderBtn').addEventListener('click', () => openScanner('search'));
-$('scanSearchBtn').addEventListener('click', () => openScanner('search'));
-$('scanForAddBtn').addEventListener('click', () => openScanner('add'));
-
-$('searchInput').addEventListener('input', e => {
-  query = e.target.value;
-  renderProducts();
-});
-
-$('barcodeInput').addEventListener('input', e => {
-  barcodeQuery = e.target.value.trim();
-  renderProducts();
-});
-
-$('chips').addEventListener('click', e => {
-  const chip = e.target.closest('.chip');
-  if (!chip) return;
-  activeCat = chip.dataset.cat;
-  renderChips();
-  renderProducts();
-});
-
-$('grid').addEventListener('click', e => {
-  if (!isAdmin) return;
-
-  const editBtn = e.target.closest('[data-edit]');
-  if (editBtn) { openProductModal(editBtn.dataset.edit); return; }
-
-  const delBtn = e.target.closest('[data-delete]');
-  if (delBtn) {
-    const p = products.find(x => x.id === delBtn.dataset.delete);
-    if (!p) return;
-    if (confirm(`هل تريد حذف "${p.name}"؟`)) {
-      products = products.filter(x => x.id !== p.id);
-      saveProducts();
-      renderChips();
-      renderProducts();
-      toast('تم حذف المنتج', 'warn');
+  function saveProducts(){
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+      return true;
+    }catch(e){
+      toast('الذاكرة ممتلئة — قلل الصور أو استخدم صور أصغر', 'err');
+      return false;
     }
   }
-});
 
-/* ---------- 10) تأثيرات ---------- */
-window.addEventListener('scroll', () => {
-  $('siteHeader').classList.toggle('scrolled', window.scrollY > 12);
-});
-
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('in');
-      observer.unobserve(entry.target);
+  function renderBarcode(svgEl, code, opts){
+    if(!svgEl) return;
+    const o = Object.assign({ width: 1.1, height: 38, fontSize: 11 }, opts || {});
+    try{
+      if(typeof JsBarcode === 'undefined') throw new Error('no lib');
+      JsBarcode(svgEl, code, {
+        format:'CODE128', width:o.width, height:o.height,
+        displayValue:true, fontSize:o.fontSize,
+        margin:4, lineColor:'#1B1408', background:'transparent',
+        font:'Tajawal, sans-serif', textMargin:2
+      });
+    }catch(e){
+      const parent = svgEl.parentElement;
+      if(parent){
+        svgEl.remove();
+        const span = document.createElement('span');
+        span.className = 'barcode-fallback';
+        span.textContent = code;
+        parent.appendChild(span);
+      }
     }
+  }
+
+  function generateBarcode(){
+    let code = '622';
+    for(let i = 0; i < 9; i++) code += Math.floor(Math.random() * 10);
+    return code;
+  }
+
+  /* ---------- الشعار (بدائل تلقائية) ---------- */
+  function initLogo(img){
+    if(!img) return;
+    const sources = ['ay.jpj','ay.jpg','ay.jbg','ay.jbj','ab.jpg','ab.jbg','ab.jbj','ab.jpeg','ab.png','ab.webp'];
+    let idx = 0;
+    img.addEventListener('error', function(){
+      idx++;
+      if(idx < sources.length){
+        img.src = sources[idx];
+      }else{
+        img.style.display = 'none';
+        const fb = img.parentElement.querySelector('.brand-logo-fallback');
+        if(fb) fb.style.display = 'grid';
+      }
+    });
+  }
+
+  /* ---------- الثيم ---------- */
+  function applyTheme(theme){
+    document.documentElement.setAttribute('data-theme', theme);
+    try{ localStorage.setItem(THEME_KEY, theme); }catch(e){}
+    updateThemeIcon();
+  }
+  function updateThemeIcon(){
+    const t = document.documentElement.getAttribute('data-theme') || 'dark';
+    $('themeBtn').innerHTML = t === 'dark' ? SUN_SVG : MOON_SVG;
+    $('themeBtn').setAttribute('title', t === 'dark' ? 'التحويل للوضع النهاري' : 'التحويل للوضع الليلي');
+  }
+  $('themeBtn').addEventListener('click', function(){
+    const cur = document.documentElement.getAttribute('data-theme') || 'dark';
+    applyTheme(cur === 'dark' ? 'light' : 'dark');
   });
-}, { threshold: 0.12 });
 
-function observeReveals() {
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-}
+  /* ---------- الرسم ---------- */
+  function renderChips(){
+    const box = $('chips');
+    box.innerHTML = CATEGORIES.map(function(c){
+      const count = (c === 'الكل') ? products.length : products.filter(function(p){ return p.cat === c; }).length;
+      return '<button class="chip ' + (c === activeCat ? 'active' : '') + '" data-cat="' + escapeHtml(c) + '">'
+        + escapeHtml(c) + ' (' + count + ')</button>';
+    }).join('');
+  }
 
-/* ---------- 11) التشغيل ---------- */
-(function init() {
-  products = loadProducts();
-  fillCategorySelect();
-  renderChips();
-  renderProducts();
-  observeReveals();
-  $('year').textContent = new Date().getFullYear();
+  function renderProducts(){
+    const grid = $('grid');
+    const q = query.trim().toLowerCase();
+    const bq = barcodeQuery.trim();
 
-  window.addEventListener('load', () => {
-    if (isAdmin) {
-      document.querySelectorAll('.barcode-svg').forEach(svg => {
-        if (!svg.childNodes.length) {
-          renderBarcode(svg, svg.dataset.code, { width: 1.05, height: 34, fontSize: 11 });
-        }
+    const list = products.filter(function(p){
+      const matchCat = (activeCat === 'الكل' || p.cat === activeCat);
+      const matchQ = !q ||
+        (p.name || '').toLowerCase().indexOf(q) > -1 ||
+        (p.desc || '').toLowerCase().indexOf(q) > -1 ||
+        (p.barcode || '').indexOf(q) > -1;
+      const matchB = !bq || (p.barcode || '').indexOf(bq) > -1;
+      return matchCat && matchQ && matchB;
+    });
+
+    if(!list.length){
+      grid.innerHTML =
+        '<div class="empty">' +
+          '<span>🔍</span>' +
+          '<h3>لا توجد منتجات مطابقة</h3>' +
+          '<p>جرّب تعديل كلمة البحث أو اختيار تصنيف آخر.</p>' +
+        '</div>';
+      return;
+    }
+
+    grid.innerHTML = list.map(function(p){
+      const grad = CAT_GRADIENT[p.cat] || CAT_GRADIENT['منظفات'];
+      const mediaInner = (p.image
+        ? '<img class="prod-img" src="' + escapeHtml(p.image) + '" alt="" onerror="this.remove()">'
+        : '<span class="emoji">' + escapeHtml(p.emoji || '🧴') + '</span>');
+
+      return '' +
+        '<article class="card" data-id="' + p.id + '">' +
+          '<div class="card-media" style="background:' + grad + '">' +
+            mediaInner +
+          '</div>' +
+          '<div class="card-body">' +
+            '<span class="cat-tag-inline">' + escapeHtml(p.cat) + '</span>' +
+            '<h3>' + escapeHtml(p.name) + '</h3>' +
+            (p.unit ? '<p class="unit">' + escapeHtml(p.unit) + '</p>' : '') +
+            '<div class="price-row">' +
+              '<span class="price">' + escapeHtml(p.price) + ' <small>ج.م</small></span>' +
+            '</div>' +
+            '<div class="card-admin admin-only">' +
+              '<div class="barcode-wrap"><svg class="barcode-svg" data-code="' + escapeHtml(p.barcode) + '"></svg></div>' +
+              '<div class="card-actions">' +
+                '<button class="btn tiny" data-edit="' + p.id + '">تعديل</button>' +
+                '<button class="btn tiny danger" data-delete="' + p.id + '">حذف</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+        '</article>';
+    }).join('');
+
+    if(isAdmin){
+      grid.querySelectorAll('.barcode-svg').forEach(function(svg){
+        renderBarcode(svg, svg.dataset.code);
       });
     }
+  }
+
+  /* ---------- المودالات ---------- */
+  function openModal(id){
+    $(id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id){
+    $(id).classList.remove('open');
+    if(!document.querySelector('.modal.open') && !$('sidebar').classList.contains('open')){
+      document.body.style.overflow = '';
+    }
+    if(id === 'scannerModal') stopScanner();
+  }
+
+  document.querySelectorAll('[data-close]').forEach(function(btn){
+    btn.addEventListener('click', function(){ closeModal(btn.dataset.close); });
   });
+  document.querySelectorAll('.modal').forEach(function(m){
+    m.addEventListener('click', function(e){ if(e.target === m) closeModal(m.id); });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      const open = document.querySelector('.modal.open');
+      if(open){ closeModal(open.id); return; }
+      if($('sidebar').classList.contains('open')) closeSidebar();
+    }
+  });
+
+  /* ---------- السايدبار ---------- */
+  function openSidebar(){
+    $('sidebar').classList.add('open');
+    $('sidebarOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeSidebar(){
+    $('sidebar').classList.remove('open');
+    $('sidebarOverlay').classList.remove('open');
+    if(!document.querySelector('.modal.open')) document.body.style.overflow = '';
+  }
+  $('menuBtn').addEventListener('click', openSidebar);
+  $('sidebarClose').addEventListener('click', closeSidebar);
+  $('sidebarOverlay').addEventListener('click', closeSidebar);
+  $('sidebar').addEventListener('click', function(e){
+    if(e.target.closest('a')) closeSidebar();
+  });
+
+  /* ---------- السهم النشط في القائمة ---------- */
+  const sectionIds = ['home', 'products', 'features', 'contact'];
+  const navLinks = document.querySelectorAll('#sidebarNav a');
+
+  function updateNavActive(){
+    const y = window.scrollY + 140;
+    let currentId = sectionIds[0];
+    for(const id of sectionIds){
+      const el = document.getElementById(id);
+      if(!el) continue;
+      if(el.offsetTop <= y) currentId = id;
+    }
+    if(window.innerHeight + window.scrollY >= document.body.offsetHeight - 80){
+      currentId = 'contact';
+    }
+    navLinks.forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
+    });
+  }
+
+  navLinks.forEach(function(a){
+    a.addEventListener('click', function(){
+      navLinks.forEach(function(x){ x.classList.remove('active'); });
+      a.classList.add('active');
+    });
+  });
+
+  window.addEventListener('scroll', updateNavActive, { passive: true });
+
+  /* ---------- اللايت بوكس ---------- */
+  function openLightbox(p){
+    const img = $('lightboxImg');
+    const emoji = $('lightboxEmoji');
+    const cap = $('lightboxCaption');
+
+    if(p.image){
+      img.src = p.image;
+      img.style.display = 'block';
+      emoji.style.display = 'none';
+    }else{
+      img.style.display = 'none';
+      img.src = '';
+      emoji.textContent = p.emoji || '🧴';
+      emoji.style.display = 'block';
+    }
+
+    cap.textContent = p.name + ' — ' + p.price + ' ج.م';
+    openModal('lightboxModal');
+  }
+
+  /* ---------- الدخول للإدارة ---------- */
+  function openPasswordModal(){
+    $('adminPass').value = '';
+    $('adminPassError').classList.remove('show');
+    openModal('passwordModal');
+    setTimeout(function(){ $('adminPass').focus(); }, 100);
+  }
+
+  $('adminPassForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const val = $('adminPass').value.trim();
+    if(val === SECRET){
+      closeModal('passwordModal');
+      setAdmin(true);
+      $('searchInput').value = '';
+      query = '';
+      renderProducts();
+    }else{
+      $('adminPassError').classList.add('show');
+      $('adminPass').value = '';
+      $('adminPass').focus();
+    }
+  });
+
+  $('searchInput').addEventListener('input', function(e){
+    const val = e.target.value;
+    const norm = normalizeArabic(val);
+
+    if(!isAdmin && (norm === 'ادمن' || norm === 'admin' || norm === 'الادمن')){
+      e.target.value = '';
+      query = '';
+      renderProducts();
+      openPasswordModal();
+      return;
+    }
+
+    query = val;
+    renderProducts();
+  });
+
+  /* ---------- نموذج المنتج ---------- */
+  function fillCategorySelect(){
+    $('f_cat').innerHTML = FORM_CATS.map(function(c){
+      return '<option value="' + escapeHtml(c) + '">' + escapeHtml(c) + '</option>';
+    }).join('');
+  }
+
+  function updatePreview(){
+    const svg = $('previewBarcode');
+    if(!svg) return;
+    const code = $('f_barcode').value.trim();
+    if(!code){ svg.innerHTML = ''; return; }
+    const parent = svg.parentElement;
+    const fresh = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    fresh.setAttribute('id', 'previewBarcode');
+    parent.innerHTML = '';
+    parent.appendChild(fresh);
+    renderBarcode(fresh, code, { width:1.3, height:44, fontSize:12 });
+  }
+
+  function updateImagePreview(){
+    const box = $('imagePreviewBox');
+    const clearBtn = $('clearImageBtn');
+    const data = $('f_image_data').value;
+
+    if(data){
+      box.innerHTML = '<img src="' + data + '" alt="">';
+      clearBtn.style.display = '';
+    }else{
+      box.innerHTML = '<span class="placeholder" id="imagePreviewText">لا توجد صورة</span>';
+      clearBtn.style.display = 'none';
+    }
+  }
+
+  function openProductModal(id){
+    if(!isAdmin) return;
+    $('productForm').reset();
+    $('f_id').value = '';
+    $('f_image_data').value = '';
+    $('modalTitle').textContent = 'إضافة منتج جديد';
+    $('previewBarcode').innerHTML = '';
+    updateImagePreview();
+
+    if(id){
+      const p = products.find(function(x){ return x.id === id; });
+      if(p){
+        $('modalTitle').textContent = 'تعديل المنتج';
+        $('f_id').value = p.id;
+        $('f_name').value = p.name;
+        $('f_cat').value = p.cat;
+        $('f_price').value = p.price;
+        $('f_unit').value = p.unit || '';
+        $('f_emoji').value = p.emoji || '';
+        $('f_barcode').value = p.barcode || '';
+        $('f_desc').value = p.desc || '';
+        if(p.image){
+          $('f_image_data').value = p.image;
+          updateImagePreview();
+        }
+      }
+    }else{
+      $('f_barcode').value = generateBarcode();
+    }
+
+    openModal('productModal');
+    setTimeout(updatePreview, 60);
+  }
+
+  function readFileAsDataURL(file){
+    return new Promise(function(resolve, reject){
+      const reader = new FileReader();
+      reader.onload = function(e){ resolve(e.target.result); };
+      reader.onerror = function(){ reject(new Error('فشل قراءة الملف')); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function compressImage(dataUrl, maxDim, quality){
+    return new Promise(function(resolve, reject){
+      const img = new Image();
+      img.onload = function(){
+        let w = img.width, h = img.height;
+        if(w > maxDim || h > maxDim){
+          if(w > h){ h = Math.round(h * maxDim / w); w = maxDim; }
+          else { w = Math.round(w * maxDim / h); h = maxDim; }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w; canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', quality || 0.82));
+      };
+      img.onerror = function(){ reject(new Error('صورة غير صالحة')); };
+      img.src = dataUrl;
+    });
+  }
+
+  function handleImageFile(file){
+    if(!file) return;
+    if(file.size > 8 * 1024 * 1024){
+      toast('الصورة كبيرة جداً (الحد 8 ميجا)', 'err');
+      return;
+    }
+    toast('جارٍ معالجة الصورة...', 'ok');
+    readFileAsDataURL(file)
+      .then(function(dataUrl){ return compressImage(dataUrl, 700, 0.82); })
+      .then(function(compressed){
+        $('f_image_data').value = compressed;
+        updateImagePreview();
+        toast('تم تحميل الصورة', 'ok');
+      })
+      .catch(function(err){
+        toast('تعذر تحميل الصورة: ' + err.message, 'err');
+      });
+  }
+
+  $('pickImageBtn').addEventListener('click', function(){ $('f_image_file').click(); });
+  $('cameraImageBtn').addEventListener('click', function(){ $('f_image_camera').click(); });
+  $('clearImageBtn').addEventListener('click', function(){
+    $('f_image_data').value = '';
+    updateImagePreview();
+  });
+
+  $('f_image_file').addEventListener('change', function(e){
+    const file = e.target.files && e.target.files[0];
+    handleImageFile(file);
+    e.target.value = '';
+  });
+  $('f_image_camera').addEventListener('change', function(e){
+    const file = e.target.files && e.target.files[0];
+    handleImageFile(file);
+    e.target.value = '';
+  });
+
+  $('productForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!isAdmin) return;
+
+    const id = $('f_id').value;
+    const nameVal = $('f_name').value.trim();
+    const priceVal = parseFloat($('f_price').value);
+    const barcodeVal = $('f_barcode').value.trim();
+
+    if(!nameVal){ toast('اكتب اسم المنتج', 'err'); $('f_name').focus(); return; }
+    if(!(priceVal >= 0)){ toast('اكتب سعر صحيح', 'err'); $('f_price').focus(); return; }
+    if(!barcodeVal){ toast('اكتب أو امسح الباركود', 'err'); $('f_barcode').focus(); return; }
+
+    const data = {
+      name: nameVal,
+      cat: $('f_cat').value,
+      price: priceVal,
+      unit: $('f_unit').value.trim(),
+      emoji: $('f_emoji').value.trim() || '🧴',
+      image: $('f_image_data').value || '',
+      barcode: barcodeVal,
+      desc: $('f_desc').value.trim()
+    };
+
+    const dup = products.find(function(p){ return p.barcode === data.barcode && p.id !== id; });
+    if(dup){ toast('هذا الباركود مستخدم لمنتج آخر', 'warn'); return; }
+
+    if(id){
+      const idx = products.findIndex(function(p){ return p.id === id; });
+      if(idx > -1) products[idx] = Object.assign({}, products[idx], data);
+      toast('تم تحديث المنتج بنجاح', 'ok');
+    }else{
+      products.unshift(Object.assign({ id:'p' + Date.now() }, data));
+      toast('تمت إضافة المنتج بنجاح', 'ok');
+    }
+
+    if(saveProducts()){
+      renderChips();
+      renderProducts();
+    }
+    closeModal('productModal');
+  });
+
+  $('genBarcodeBtn').addEventListener('click', function(){
+    $('f_barcode').value = generateBarcode();
+    updatePreview();
+  });
+  $('f_barcode').addEventListener('input', updatePreview);
+
+  /* ---------- الماسح الضوئي ---------- */
+  function stopScanner(){
+    if(!scanner) return;
+    const inst = scanner;
+    scanner = null;
+    try{
+      inst.stop().then(function(){
+        try{ inst.clear(); }catch(e){}
+      }).catch(function(){});
+    }catch(e){}
+  }
+
+  function openScanner(mode){
+    if(!isAdmin) return;
+    scanMode = mode;
+    $('manualCode').value = '';
+    openModal('scannerModal');
+    $('reader').innerHTML = '<div class="cam-error">جارٍ تشغيل الكاميرا...</div>';
+    setTimeout(startCamera, 120);
+  }
+
+  function startCamera(){
+    if(typeof Html5Qrcode === 'undefined'){
+      $('reader').innerHTML = '<div class="cam-error">مكتبة الماسح غير متاحة.<br>استخدم الإدخال اليدوي بالأسفل.</div>';
+      return;
+    }
+    const readerEl = $('reader');
+    const opts = { fps:10, qrbox:{ width:260, height:150 } };
+    const onSuccess = function(decodedText){ onScanSuccess(decodedText); };
+    const onError = function(){};
+
+    function attempt(constraints){
+      return new Promise(function(resolve, reject){
+        let inst;
+        try{ inst = new Html5Qrcode('reader'); }
+        catch(e){ reject(e); return; }
+        inst.start(constraints, opts, onSuccess, onError)
+          .then(function(){ scanner = inst; resolve(); })
+          .catch(function(err){ reject(err); });
+      });
+    }
+
+    attempt({ facingMode:'environment' })
+      .catch(function(){ return attempt({ facingMode:'user' }); })
+      .catch(function(){
+        readerEl.innerHTML = '<div class="cam-error">تعذر الوصول إلى الكاميرا.<br>تأكد من منح الإذن للمتصفح، أو استخدم الإدخال اليدوي بالأسفل.</div>';
+      });
+  }
+
+  function onScanSuccess(code){
+    code = String(code).trim();
+    if(!code) return;
+
+    if(scanMode === 'add'){
+      stopScanner();
+      closeModal('scannerModal');
+      $('f_barcode').value = code;
+      updatePreview();
+      if(!$('productModal').classList.contains('open')) openProductModal();
+      toast('تم قراءة الباركود: ' + code, 'ok');
+      return;
+    }
+
+    stopScanner();
+    closeModal('scannerModal');
+    $('barcodeInput').value = code;
+    barcodeQuery = code;
+    query = '';
+    $('searchInput').value = '';
+    renderProducts();
+
+    const found = products.find(function(p){ return p.barcode === code; });
+    if(found){
+      toast('تم العثور على: ' + found.name, 'ok');
+      setTimeout(function(){
+        const card = document.querySelector('[data-id="' + found.id + '"]');
+        if(card) card.scrollIntoView({ behavior:'smooth', block:'center' });
+      }, 200);
+    }else{
+      toast('لا يوجد منتج بهذا الباركود — يمكنك إضافته', 'warn');
+    }
+  }
+
+  $('manualGo').addEventListener('click', function(){
+    const code = $('manualCode').value.trim();
+    if(!code){ toast('اكتب رقم الباركود', 'warn'); return; }
+    onScanSuccess(code);
+  });
+  $('manualCode').addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); $('manualGo').click(); }
+  });
+
+  /* ---------- وضع الإدارة ---------- */
+  function setAdmin(v){
+    isAdmin = !!v;
+    document.body.classList.toggle('admin-mode', isAdmin);
+    $('adminBar').classList.toggle('show', isAdmin);
+
+    if(!isAdmin){
+      document.querySelectorAll('.modal.open').forEach(function(m){ closeModal(m.id); });
+    }
+
+    renderProducts();
+
+    if(isAdmin) toast('وضع الإدارة مفعل', 'ok');
+    else toast('تم إيقاف وضع الإدارة', 'warn');
+  }
+
+  /* ---------- ربط الأحداث ---------- */
+  $('addBtn').addEventListener('click', function(){ openProductModal(); });
+  $('addHeaderBtn').addEventListener('click', function(){ openProductModal(); });
+  $('adminAddBtn').addEventListener('click', function(){ openProductModal(); });
+  $('adminExitBtn').addEventListener('click', function(){ setAdmin(false); });
+  $('adminScanBtn').addEventListener('click', function(){ openScanner('search'); });
+  $('scanHeaderBtn').addEventListener('click', function(){ openScanner('search'); });
+  $('scanSearchBtn').addEventListener('click', function(){ openScanner('search'); });
+  $('scanForAddBtn').addEventListener('click', function(){ openScanner('add'); });
+
+  $('barcodeInput').addEventListener('input', function(e){
+    barcodeQuery = e.target.value.trim();
+    renderProducts();
+  });
+
+  $('chips').addEventListener('click', function(e){
+    const chip = e.target.closest('.chip');
+    if(!chip) return;
+    activeCat = chip.dataset.cat;
+    renderChips();
+    renderProducts();
+  });
+
+  $('grid').addEventListener('click', function(e){
+    // فتح اللايت بوكس عند الضغط على صورة المنتج
+    const media = e.target.closest('.card-media');
+    if(media){
+      const card = media.closest('.card');
+      const id = card.dataset.id;
+      const p = products.find(function(x){ return x.id === id; });
+      if(p) openLightbox(p);
+      return;
+    }
+
+    if(!isAdmin) return;
+
+    const editBtn = e.target.closest('[data-edit]');
+    if(editBtn){ openProductModal(editBtn.dataset.edit); return; }
+
+    const delBtn = e.target.closest('[data-delete]');
+    if(delBtn){
+      const p = products.find(function(x){ return x.id === delBtn.dataset.delete; });
+      if(!p) return;
+      if(confirm('هل تريد حذف "' + p.name + '"؟')){
+        products = products.filter(function(x){ return x.id !== p.id; });
+        if(saveProducts()){
+          renderChips();
+          renderProducts();
+          toast('تم حذف المنتج', 'warn');
+        }
+      }
+    }
+  });
+
+  /* ---------- تأثيرات ---------- */
+  window.addEventListener('scroll', function(){
+    $('siteHeader').classList.toggle('scrolled', window.scrollY > 12);
+  });
+
+  /* ---------- التشغيل ---------- */
+  function init(){
+    products = loadProducts();
+    fillCategorySelect();
+    renderChips();
+    renderProducts();
+
+    initLogo($('brandLogo'));
+    document.querySelectorAll('.footer-logo, .sidebar-logo').forEach(initLogo);
+
+    updateThemeIcon();
+    updateNavActive();
+
+    $('year').textContent = new Date().getFullYear();
+  }
+
+  init();
 })();
 </script>
 </body>
