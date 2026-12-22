@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مخزن المحل - باركود</title>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<style>
+*{box-sizing:border-box;font-family:sans-serif}
+body{background:#0f172a;color:#fff;margin:0;padding:15px}
+h1{text-align:center;font-size:22px}
+.card{background:#1e293b;padding:15px;border-radius:15px;margin-bottom:15px}
+input,select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:none;font-size:16px}
+button{width:100%;padding:14px;border:none;border-radius:12px;font-size:17px;font-weight:bold;cursor:pointer}
+.btn-scan{background:#22c55e;color:#fff}
+.btn-save{background:#3b82f6;color:#fff;margin-top:10px}
+.btn-del{background:#ef4444;color:#fff;padding:6px 12px;width:auto;font-size:13px}
+#reader{width:100%;border-radius:15px;overflow:hidden;background:#000}
+.product{background:#334155;padding:12px;border-radius:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.product b{font-size:16px}
+.product small{color:#cbd5e1;display:block}
+.badge{padding:4px 10px;border-radius:20px;font-size:12px}
+.ok{background:#22c55e}.no{background:#ef4444}
+.hidden{display:none}
+.search{margin-bottom:15px}
+</style>
+</head>
+<body>
+
+<h1>📦 مخزن المحل - باركود</h1>
+
+<div class="card">
+<button class="btn-scan" onclick="startScan()">📷 ابدأ المسح بالكاميرا</button>
+<div id="reader" class="hidden"></div>
+<p id="scanResult" style="text-align:center;color:#4ade80;font-weight:bold"></p>
+</div>
+
+<div class="card">
+<h3>➕ إضافة / تعديل منتج</h3>
+<label>رقم الباركود</label>
+<input id="barcode" placeholder="امسح أو اكتب الرقم">
+<label>اسم المنتج</label>
+<input id="name" placeholder="مثال: برسيل 3 كيلو">
+<label>السعر</label>
+<input id="price" type="number" placeholder="مثال: 180">
+<label>القسم</label>
+<select id="cat">
+<option>منظفات</option><option>عناية بالشعر</option><option>عناية بالبشرة</option><option>ميكب</option><option>عطور</option><option>أطفال</option><option>أخرى</option>
+</select>
+<label>الحالة</label>
+<select id="status">
+<option value="متوفر">🟢 متوفر في المحل</option>
+<option value="آخر قطعتين">🟡 آخر قطعتين</option>
+<option value="خلصان">🔴 خلصان</option>
+</select>
+<button class="btn-save" onclick="saveProduct()">💾 حفظ المنتج</button>
+</div>
+
+<input class="search" id="search" oninput="render()" placeholder="🔍 ابحث باسم المنتج أو الباركود...">
+
+<div id="list"></div>
+<p style="text-align:center;color:#94a3b8">عدد المنتجات: <b id="count">0</b></p>
+
+<script>
+let products = JSON.parse(localStorage.getItem('myShop') || '[]');
+let html5QrCode;
+
+function startScan(){
+  document.getElementById('reader').classList.remove('hidden');
+  if(html5QrCode) { html5QrCode.clear(); }
+  html5QrCode = new Html5Qrcode("reader");
+  html5QrCode.start({facingMode:"environment"}, {fps:10, qrbox:{width:250,height:150}},
+  (decoded)=>{
+    document.getElementById('barcode').value = decoded;
+    document.getElementById('scanResult').innerText = "✅ تم المسح: " + decoded;
+    html5QrCode.stop();
+    // لو المنتج موجود قبل كده، املى بياناته لوحده
+    let old = products.find(p=>p.barcode==decoded);
+    if(old){
+      document.getElementById('name').value = old.name;
+      document.getElementById('price').value = old.price;
+      document.getElementById('cat').value = old.cat;
+      document.getElementById('status').value = old.status;
+      document.getElementById('scanResult').innerText = "✅ منتج موجود، عدل السعر ودوس حفظ";
+    } else {
+      document.getElementById('name').focus();
+    }
+    navigator.vibrate && navigator.vibrate(200);
+  });
+}
+
+function saveProduct(){
+  let barcode=document.getElementById('barcode').value.trim();
+  let name=document.getElementById('name').value.trim();
+  let price=document.getElementById('price').value.trim();
+  let cat=document.getElementById('cat').value;
+  let status=document.getElementById('status').value;
+  if(!barcode || !name){ alert('اكتب الباركود واسم المنتج'); return; }
+  let i = products.findIndex(p=>p.barcode==barcode);
+  let obj={barcode,name,price:price||0,cat,status};
+  if(i>=0) products[i]=obj; else products.push(obj);
+  localStorage.setItem('myShop', JSON.stringify(products));
+  alert('تم الحفظ ✅');
+  document.getElementById('barcode').value=''; document.getElementById('name').value=''; document.getElementById('price').value='';
+  render();
+}
+
+function delProduct(code){
+  if(!confirm('تمسح المنتج ده؟')) return;
+  products = products.filter(p=>p.barcode!=code);
+  localStorage.setItem('myShop', JSON.stringify(products));
+  render();
+}
+
+function render(){
+  let q = document.getElementById('search').value.toLowerCase();
+  let filtered = products.filter(p=> (p.name+p.barcode).toLowerCase().includes(q));
+  document.getElementById('count').innerText = products.length;
+  document.getElementById('list').innerHTML = filtered.map(p=>`
+  <div class="product">
+    <div><b>${p.name}</b><small>${p.cat} | باركود: ${p.barcode} | ${p.price} جنيه</small><span class="badge ${p.status=='خلصان'?'no':'ok'}">${p.status}</span></div>
+    <button class="btn-del" onclick="delProduct('${p.barcode}')">مسح</button>
+  </div>`).join('') || '<p style="text-align:center">لسه مفيش منتجات، امسح أول منتج</p>';
+}
+render();
+</script>
+</body>
+</html>
