@@ -84,7 +84,7 @@
     }
 
     /* ==========================================
-       1. صورة الغلاف (بدون فلاتر ثقيلة)
+       1. صورة الغلاف
        ========================================== */
     .cover-wrap {
       position: relative;
@@ -111,7 +111,7 @@
     }
 
     #coverUploadedImg {
-      display: none;
+      display: block;
     }
 
     .cover-wrap::after {
@@ -217,7 +217,7 @@
     }
 
     #avatarUploadedImg {
-      display: none;
+      display: block;
     }
 
     .avatar-change-tip {
@@ -1041,7 +1041,6 @@
       .portfolio-heading { font-size: 1.05rem; }
     }
 
-    /* وضع الشاشة الأفقية (Landscape) للموبايل */
     @media (max-height: 500px) and (orientation: landscape) {
       body { padding: 0 0 30px; align-items: flex-start; }
       .cover-wrap { height: 160px; }
@@ -1077,8 +1076,14 @@
           <span>OFFICIAL PROFILE</span>
         </div>
 
-        <!-- رسم الغلاف بدون أي فلاتر GPU ثقيلة لمنع الشاشة السوداء -->
-        <svg id="coverArtwork" class="cover-media" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" aria-label="Cover">
+        <!-- صورة الغلاف الافتراضية m.jpg -->
+        <img id="coverUploadedImg" class="cover-media"
+             src="https://manko1pan.github.io/ayman-an-nasser/m.jpg"
+             alt="صورة الغلاف"
+             onerror="this.style.display='none';document.getElementById('coverArtwork').style.display='block';">
+
+        <!-- رسم الغلاف الاحتياطي (يظهر فقط لو فشل تحميل m.jpg) -->
+        <svg id="coverArtwork" class="cover-media" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" aria-label="Cover" style="display:none">
           <defs>
             <linearGradient id="skyBg" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#2c3038"/>
@@ -1090,79 +1095,16 @@
               <stop offset="55%" stop-color="#363942" stop-opacity="0.2"/>
               <stop offset="100%" stop-color="#0d0f13" stop-opacity="0"/>
             </radialGradient>
-            <radialGradient id="mistLeft" cx="25%" cy="75%" r="35%">
-              <stop offset="0%" stop-color="#9ca3af" stop-opacity="0.32"/>
-              <stop offset="100%" stop-color="#0d0f13" stop-opacity="0"/>
-            </radialGradient>
-            <radialGradient id="mistRight" cx="80%" cy="72%" r="38%">
-              <stop offset="0%" stop-color="#6b7280" stop-opacity="0.34"/>
-              <stop offset="100%" stop-color="#0d0f13" stop-opacity="0"/>
-            </radialGradient>
             <linearGradient id="fogBottom" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#0d0f14" stop-opacity="0"/>
               <stop offset="65%" stop-color="#0d0f14" stop-opacity="0.88"/>
               <stop offset="100%" stop-color="#17181c" stop-opacity="1"/>
             </linearGradient>
-            <linearGradient id="carBody" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#2c3038"/>
-              <stop offset="35%" stop-color="#121419"/>
-              <stop offset="100%" stop-color="#07080a"/>
-            </linearGradient>
           </defs>
-
           <rect width="1200" height="460" fill="url(#skyBg)"/>
           <ellipse cx="600" cy="275" rx="560" ry="210" fill="url(#mistGlow)"/>
-          <ellipse cx="240" cy="345" rx="260" ry="70" fill="url(#mistLeft)"/>
-          <ellipse cx="940" cy="335" rx="300" ry="80" fill="url(#mistRight)"/>
-
-          <text x="625" y="168" text-anchor="middle"
-                font-family="Impact, 'Arial Black', 'Segoe UI', sans-serif"
-                font-size="132" font-weight="900" letter-spacing="10"
-                fill="#ffffff" fill-opacity="0.09">WELCOME</text>
-
-          <g transform="translate(298, 74)">
-            <circle cx="44" cy="22" r="20" fill="#e5e7eb"/>
-            <circle cx="142" cy="22" r="20" fill="#e5e7eb"/>
-            <path d="M24 62 C24 20, 162 20, 162 62 L172 168 C172 198, 14 198, 14 168 Z"
-                  fill="#e8eaee" stroke="#c7cbd2" stroke-width="2"/>
-            <rect x="34" y="66" width="52" height="26" rx="10" fill="#0b0c0f"/>
-            <rect x="98" y="66" width="52" height="26" rx="10" fill="#0b0c0f"/>
-            <rect x="84" y="75" width="16" height="6" rx="2" fill="#0b0c0f"/>
-            <ellipse cx="92" cy="122" rx="18" ry="11" fill="#d1d5db"/>
-            <ellipse cx="92" cy="117" rx="7" ry="4.5" fill="#111318"/>
-            <path d="M92 122 L92 135 M79 137 Q92 143 105 137" stroke="#111318" stroke-width="3.8" fill="none" stroke-linecap="round"/>
-          </g>
-
-          <g transform="translate(180, 178)">
-            <ellipse cx="410" cy="166" rx="430" ry="42" fill="#000000" opacity="0.72"/>
-            <path d="M34 142 L104 96 L378 62 L636 86 L756 128 L736 166 L58 166 Z"
-                  fill="url(#carBody)" stroke="#383d48" stroke-width="2.2"/>
-            <path d="M236 66 L452 48 L628 82 L465 98 Z"
-                  fill="#16181f" stroke="#404654" stroke-width="2"/>
-            <path d="M262 67 L446 55 L584 82 L458 93 Z" fill="#08090c"/>
-            <path d="M62 138 L468 110 L728 136" stroke="#525968" stroke-width="2.4" fill="none" opacity="0.8"/>
-
-            <g transform="translate(22, 118)">
-              <circle cx="20" cy="18" r="20" fill="#1d9bf0" opacity="0.16"/>
-              <circle cx="20" cy="18" r="16" fill="#0c0d10" stroke="#e5e7eb" stroke-width="4"/>
-              <circle cx="20" cy="18" r="7" fill="#ffffff"/>
-              <circle cx="72" cy="18" r="20" fill="#1d9bf0" opacity="0.16"/>
-              <circle cx="72" cy="18" r="16" fill="#0c0d10" stroke="#e5e7eb" stroke-width="4"/>
-              <circle cx="72" cy="18" r="7" fill="#ffffff"/>
-            </g>
-
-            <circle cx="180" cy="162" r="38" fill="#07080a" stroke="#282c35" stroke-width="6"/>
-            <circle cx="180" cy="162" r="19" fill="#161920" stroke="#3b414f" stroke-width="2"/>
-            <circle cx="180" cy="162" r="7" fill="#9ca3af"/>
-            <circle cx="602" cy="162" r="38" fill="#07080a" stroke="#282c35" stroke-width="6"/>
-            <circle cx="602" cy="162" r="19" fill="#161920" stroke="#3b414f" stroke-width="2"/>
-            <circle cx="602" cy="162" r="7" fill="#9ca3af"/>
-          </g>
-
           <rect y="290" width="1200" height="170" fill="url(#fogBottom)"/>
         </svg>
-
-        <img id="coverUploadedImg" class="cover-media" alt="صورة الغلاف">
 
         <div class="cover-change-tip">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1178,54 +1120,29 @@
       <!-- 2. الكارت العلوي الداكن -->
       <section class="profile-top">
         <div class="avatar-holder" id="avatarHolder" title="الصورة الشخصية">
-          <svg id="avatarArtwork" viewBox="0 0 420 420" aria-label="Avatar">
+
+          <!-- صورة الملف الشخصي manko.jpg -->
+          <img id="avatarUploadedImg"
+               src="https://manko1pan.github.io/ayman-an-nasser/manko.jpg"
+               alt="الصورة الشخصية"
+               onerror="this.style.display='none';document.getElementById('avatarArtwork').style.display='block';">
+
+          <!-- الرسم الاحتياطي (يظهر فقط لو فشل تحميل manko.jpg) -->
+          <svg id="avatarArtwork" viewBox="0 0 420 420" aria-label="Avatar" style="display:none">
             <defs>
               <radialGradient id="avBack" cx="50%" cy="40%" r="65%">
                 <stop offset="0%" stop-color="#f7f8fa"/>
                 <stop offset="72%" stop-color="#dcdfe5"/>
                 <stop offset="100%" stop-color="#b8bcc5"/>
               </radialGradient>
-              <pattern id="shemaghWeave" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
-                <rect width="14" height="14" fill="#eceae6"/>
-                <rect width="7" height="7" fill="#18191d"/>
-                <rect x="7" y="7" width="7" height="7" fill="#18191d"/>
-                <rect x="3.5" y="3.5" width="3" height="3" fill="#9ca3af" opacity="0.55"/>
-              </pattern>
-              <linearGradient id="visorSheen" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="50%" stop-color="#cfd3da"/>
-                <stop offset="100%" stop-color="#8e94a0"/>
-              </linearGradient>
             </defs>
-
             <rect width="420" height="420" fill="url(#avBack)"/>
-
             <text x="210" y="84" text-anchor="middle"
                   font-family="Georgia, 'Times New Roman', serif"
                   font-size="33" font-weight="700" letter-spacing="1.4"
                   fill="#7b8088">AYMAN NASSER</text>
-
             <path d="M42 420 C50 328, 122 294, 210 294 C298 294, 370 328, 378 420 Z" fill="#0f1014"/>
-
-            <path d="M102 286 C66 242, 78 144, 122 102 C154 72, 266 72, 298 102 C342 144, 354 242, 318 286 C288 326, 252 342, 210 342 C168 342, 132 326, 102 286 Z"
-                  fill="url(#shemaghWeave)" stroke="#2a2d34" stroke-width="3"/>
-
-            <path d="M108 186 C144 164, 276 164, 312 186 L316 294 C276 332, 144 332, 104 294 Z"
-                  fill="url(#shemaghWeave)"/>
-
-            <rect x="104" y="126" width="212" height="88" rx="36" fill="#16181d" stroke="#2f333d" stroke-width="2"/>
-            <rect x="114" y="136" width="192" height="68" rx="28" fill="url(#visorSheen)" stroke="#0d0e12" stroke-width="4.5"/>
-
-            <rect x="126" y="145" width="72" height="50" rx="18" fill="#12141a"/>
-            <rect x="222" y="145" width="72" height="50" rx="18" fill="#12141a"/>
-            <path d="M148 196 L174 150 M240 196 L266 150" stroke="#f3f4f6" stroke-width="5" stroke-linecap="round" opacity="0.82"/>
-            <path d="M204 136 L210 124 L216 136 Z" fill="#e2e5ea"/>
-
-            <path d="M150 306 C138 334, 126 354, 112 368" stroke="url(#shemaghWeave)" stroke-width="15" fill="none" stroke-linecap="round"/>
-            <path d="M262 308 C276 334, 290 352, 302 366" stroke="url(#shemaghWeave)" stroke-width="15" fill="none" stroke-linecap="round"/>
           </svg>
-
-          <img id="avatarUploadedImg" alt="الصورة الشخصية">
 
           <div class="avatar-change-tip">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1422,8 +1339,10 @@
           <div class="project-grid">
             <article class="project-card">
               <div class="project-thumb" id="projectThumb" title="صورة الموقع">
-                <!-- صورة افتراضية فورية (SVG مدمج) حتى لا يحدث تعليق أو شاشة سوداء -->
-                <img id="projectImg" alt="ديوان عائلة أبناء إبراهيم سليمان البوقي">
+                <!-- صورة الموقع الافتراضية n.jpg -->
+                <img id="projectImg"
+                     src="https://manko1pan.github.io/ayman-an-nasser/n.jpg"
+                     alt="ديوان عائلة أبناء إبراهيم سليمان البوقي">
                 <div class="project-img-change-tip">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
@@ -1519,8 +1438,13 @@
       const LS_AVATAR = 'ayman_avatar_img_v6';
       const LS_PROJECT = 'ayman_project_img_v6';
 
-      // صورة افتراضية مدمجة (SVG Data URI) لمشروع الموقع بدون أي اعتماد على شبكة خارجية
-      const DEFAULT_PROJECT_IMG =
+      // روابط الصور الافتراضية (التي ستظهر إذا لم تكن هناك صورة محفوظة)
+      const DEFAULT_COVER_URL   = 'https://manko1pan.github.io/ayman-an-nasser/m.jpg';
+      const DEFAULT_AVATAR_URL  = 'https://manko1pan.github.io/ayman-an-nasser/manko.jpg';
+      const DEFAULT_PROJECT_URL = 'https://manko1pan.github.io/ayman-an-nasser/n.jpg';
+
+      // رسم SVG احتياطي لصورة الموقع (يُستخدم فقط لو فشل تحميل n.jpg)
+      const FALLBACK_PROJECT_SVG =
         'data:image/svg+xml;utf8,' + encodeURIComponent(`
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560">
           <defs>
@@ -1585,8 +1509,13 @@
       const confirmPassBtn = document.getElementById('confirmPassBtn');
       const toastBox = document.getElementById('toastBox');
 
-      // تعيين صورة المشروع الافتراضية فوراً
-      projectImg.src = DEFAULT_PROJECT_IMG;
+      // في حال فشل تحميل n.jpg → نعرض الرسم الاحتياطي
+      let projectImgFailed = false;
+      projectImg.addEventListener('error', function () {
+        if (projectImgFailed) return;
+        projectImgFailed = true;
+        projectImg.src = FALLBACK_PROJECT_SVG;
+      });
 
       /* ==========================================
          التنقل بين الصفحتين
@@ -1620,7 +1549,7 @@
       }
 
       /* ==========================================
-         IndexedDB + LocalStorage
+         IndexedDB + LocalStorage + Firebase
          ========================================== */
       function openDB() {
         return new Promise((resolve, reject) => {
@@ -1636,90 +1565,92 @@
           req.onerror = () => reject(req.error);
         });
       }
-const FIREBASE_URL = 'https://ayman-nasser-default-rtdb.firebaseio.com';
 
-async function saveToStorage(key, dataUrl) {
-  if (!isValidImageData(dataUrl)) return;
+      const FIREBASE_URL = 'https://ayman-nasser-default-rtdb.firebaseio.com';
 
-  try {
-    localStorage.setItem(key, dataUrl);
-  } catch (e) {}
+      async function saveToStorage(key, dataUrl) {
+        if (!isValidImageData(dataUrl)) return;
 
-  try {
-    const db = await openDB();
-    await new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, 'readwrite');
-      tx.objectStore(STORE_NAME).put(dataUrl, key);
-      tx.oncomplete = resolve;
-      tx.onerror = () => reject(tx.error);
-    });
-  } catch (e) {}
+        try {
+          localStorage.setItem(key, dataUrl);
+        } catch (e) {}
 
-  try {
-    await fetch(`${FIREBASE_URL}/siteMedia/${encodeURIComponent(key)}.json`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(dataUrl)
-    });
-  } catch (e) {}
-}
+        try {
+          const db = await openDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, 'readwrite');
+            tx.objectStore(STORE_NAME).put(dataUrl, key);
+            tx.oncomplete = resolve;
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (e) {}
 
-async function loadFromStorage(key) {
-  try {
-    const res = await fetch(`${FIREBASE_URL}/siteMedia/${encodeURIComponent(key)}.json`);
-    if (res.ok) {
-      const val = await res.json();
-      if (isValidImageData(val)) {
-        try { localStorage.setItem(key, val); } catch (e) {}
-        return val;
+        try {
+          await fetch(`${FIREBASE_URL}/siteMedia/${encodeURIComponent(key)}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(dataUrl)
+          });
+        } catch (e) {}
       }
-    }
-  } catch (e) {}
 
-  try {
-    const fromLS = localStorage.getItem(key);
-    if (isValidImageData(fromLS)) return fromLS;
-    if (fromLS !== null && !isValidImageData(fromLS)) localStorage.removeItem(key);
-  } catch (e) {}
+      async function loadFromStorage(key) {
+        try {
+          const res = await fetch(`${FIREBASE_URL}/siteMedia/${encodeURIComponent(key)}.json`);
+          if (res.ok) {
+            const val = await res.json();
+            if (isValidImageData(val)) {
+              try { localStorage.setItem(key, val); } catch (e) {}
+              return val;
+            }
+          }
+        } catch (e) {}
 
-  try {
-    const db = await openDB();
-    return await new Promise((resolve) => {
-      const tx = db.transaction(STORE_NAME, 'readonly');
-      const req = tx.objectStore(STORE_NAME).get(key);
-      req.onsuccess = () => {
-        const val = req.result;
-        resolve(isValidImageData(val) ? val : null);
-      };
-      req.onerror = () => resolve(null);
-    });
-  } catch (e) {
-    return null;
-  }
-}
+        try {
+          const fromLS = localStorage.getItem(key);
+          if (isValidImageData(fromLS)) return fromLS;
+          if (fromLS !== null && !isValidImageData(fromLS)) localStorage.removeItem(key);
+        } catch (e) {}
 
-async function restoreSavedMedia() {
-  try {
-    const savedCover = await loadFromStorage(LS_COVER);
-    if (savedCover) {
-      coverUploadedImg.src = savedCover;
-      coverUploadedImg.style.display = 'block';
-      coverArtwork.style.display = 'none';
-    }
+        try {
+          const db = await openDB();
+          return await new Promise((resolve) => {
+            const tx = db.transaction(STORE_NAME, 'readonly');
+            const req = tx.objectStore(STORE_NAME).get(key);
+            req.onsuccess = () => {
+              const val = req.result;
+              resolve(isValidImageData(val) ? val : null);
+            };
+            req.onerror = () => resolve(null);
+          });
+        } catch (e) {
+          return null;
+        }
+      }
 
-    const savedAvatar = await loadFromStorage(LS_AVATAR);
-    if (savedAvatar) {
-      avatarUploadedImg.src = savedAvatar;
-      avatarUploadedImg.style.display = 'block';
-      avatarArtwork.style.display = 'none';
-    }
+      async function restoreSavedMedia() {
+        try {
+          const savedCover = await loadFromStorage(LS_COVER);
+          if (savedCover) {
+            coverUploadedImg.src = savedCover;
+            coverUploadedImg.style.display = 'block';
+            coverArtwork.style.display = 'none';
+          }
 
-    const savedProject = await loadFromStorage(LS_PROJECT);
-    if (savedProject) {
-      projectImg.src = savedProject;
-    }
-  } catch (e) {}
-    }
+          const savedAvatar = await loadFromStorage(LS_AVATAR);
+          if (savedAvatar) {
+            avatarUploadedImg.src = savedAvatar;
+            avatarUploadedImg.style.display = 'block';
+            avatarArtwork.style.display = 'none';
+          }
+
+          const savedProject = await loadFromStorage(LS_PROJECT);
+          if (savedProject) {
+            projectImgFailed = true; // لا نريد تفعيل الاحتياطي بعد الآن
+            projectImg.src = savedProject;
+          }
+        } catch (e) {}
+      }
       restoreSavedMedia();
 
       /* ==========================================
@@ -1897,6 +1828,7 @@ async function restoreSavedMedia() {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
         compressImage(file, 1200, 750, 0.86, async (dataUrl) => {
+          projectImgFailed = true; // أوقف تفعيل الاحتياطي
           projectImg.src = dataUrl;
           await saveToStorage(LS_PROJECT, dataUrl);
           showToast('تم حفظ صورة الموقع بنجاح');
@@ -1905,13 +1837,12 @@ async function restoreSavedMedia() {
       });
 
       /* ==========================================
-         معالجة تدوير الشاشة لمنع أي تجمد/شاشة سوداء
+         معالجة تدوير الشاشة
          ========================================== */
       let resizeTimer = null;
       function handleViewportChange() {
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(() => {
-          // إعادة حساب التمرير إذا كانت الصفحة في وضع غير صحيح
           if (getComputedStyle(homePage).display === 'none' &&
               getComputedStyle(portfolioPage).display === 'none') {
             homePage.style.display = 'block';
