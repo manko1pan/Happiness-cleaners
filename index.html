@@ -2,8 +2,21 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ayman Ãñ Nasser</title>
+  <meta name="description" content="Ayman Ãñ Nasser">
+<link rel="icon" type="image/jpeg" href="https://manko1pan.github.io/manko.jpg">
+<link rel="apple-touch-icon" href="https://manko1pan.github.io/manko.jpg">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ayman Ãñ Nasser">
+<meta property="og:description" content="Ayman Ãñ Nasser">
+<meta property="og:url" content="https://manko1pan.github.io/">
+<meta property="og:image" content="https://manko1pan.github.io/manko.jpg">
+<meta property="og:image:type" content="image/jpeg">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://manko1pan.github.io/manko.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
@@ -13,8 +26,6 @@
       --bg-page: #07080b;
       --bg-shell: #0d0f14;
       --bg-surface: #13161e;
-      --bg-card: rgba(255, 255, 255, 0.028);
-      --bg-card-hover: rgba(255, 255, 255, 0.055);
       --text-main: #ffffff;
       --text-soft: #d0d5dd;
       --text-muted: #8b93a1;
@@ -22,11 +33,9 @@
       --blue-soft: rgba(29, 155, 240, 0.14);
       --blue-border: rgba(29, 155, 240, 0.35);
       --green: #25d366;
-      --green-soft: rgba(37, 211, 102, 0.14);
       --border: rgba(255, 255, 255, 0.08);
       --radius-xl: 28px;
       --radius-lg: 18px;
-      --radius-md: 14px;
     }
 
     * {
@@ -39,29 +48,27 @@
 
     html {
       scroll-behavior: smooth;
+      background-color: #07080b;
+      max-width: 100%;
+      overflow-x: hidden;
     }
 
     body {
       background-color: var(--bg-page);
+      background-image:
+        radial-gradient(600px circle at 50% -10%, rgba(29, 155, 240, 0.14), transparent 65%),
+        radial-gradient(400px circle at 90% 45%, rgba(59, 130, 246, 0.06), transparent 65%);
+      background-attachment: scroll;
       color: var(--text-main);
       min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
       display: flex;
       justify-content: center;
       padding: 24px 14px 60px;
       position: relative;
       overflow-x: hidden;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background:
-        radial-gradient(650px circle at 50% -12%, rgba(29, 155, 240, 0.16), transparent 65%),
-        radial-gradient(480px circle at 88% 42%, rgba(59, 130, 246, 0.08), transparent 65%),
-        radial-gradient(450px circle at 10% 82%, rgba(14, 165, 233, 0.07), transparent 65%);
-      pointer-events: none;
-      z-index: 0;
+      -webkit-text-size-adjust: 100%;
     }
 
     .site-shell {
@@ -70,14 +77,14 @@
       background: var(--bg-shell);
       border-radius: var(--radius-xl);
       border: 1px solid var(--border);
-      box-shadow: 0 35px 90px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85);
       overflow: hidden;
       position: relative;
       z-index: 1;
     }
 
     /* ==========================================
-       1. صورة الغلاف
+       1. صورة الغلاف (بدون فلاتر ثقيلة)
        ========================================== */
     .cover-wrap {
       position: relative;
@@ -131,9 +138,8 @@
       gap: 7px;
       padding: 6px 13px;
       border-radius: 999px;
-      background: rgba(8, 10, 14, 0.58);
+      background: rgba(8, 10, 14, 0.78);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(10px);
       font-size: 0.74rem;
       font-weight: 700;
       color: #e2e8f0;
@@ -145,7 +151,6 @@
       height: 7px;
       border-radius: 50%;
       background: var(--blue);
-      box-shadow: 0 0 10px var(--blue);
     }
 
     .cover-change-tip {
@@ -158,7 +163,7 @@
       gap: 7px;
       padding: 7px 14px;
       border-radius: 999px;
-      background: rgba(8, 10, 14, 0.82);
+      background: rgba(8, 10, 14, 0.88);
       border: 1px solid var(--blue-border);
       color: #fff;
       font-size: 0.78rem;
@@ -170,7 +175,7 @@
     }
 
     /* ==========================================
-       2. الكارت الداكن العلوي (محاذاة مركزية مضبوطة)
+       2. الكارت الداكن العلوي
        ========================================== */
     .profile-top {
       position: relative;
@@ -219,8 +224,7 @@
       position: absolute;
       inset: 5px;
       border-radius: 50%;
-      background: rgba(6, 8, 12, 0.72);
-      backdrop-filter: blur(3px);
+      background: rgba(6, 8, 12, 0.78);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -233,29 +237,12 @@
       pointer-events: none;
     }
 
-    body.admin-unlocked .cover-wrap {
-      cursor: pointer;
-    }
+    body.admin-unlocked .cover-wrap { cursor: pointer; }
+    body.admin-unlocked .avatar-holder { cursor: pointer; }
+    body.admin-unlocked .cover-wrap:hover .cover-change-tip { opacity: 1; transform: translateY(0); }
+    body.admin-unlocked .avatar-holder:hover { transform: scale(1.025); border-color: var(--blue); }
+    body.admin-unlocked .avatar-holder:hover .avatar-change-tip { opacity: 1; }
 
-    body.admin-unlocked .avatar-holder {
-      cursor: pointer;
-    }
-
-    body.admin-unlocked .cover-wrap:hover .cover-change-tip {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    body.admin-unlocked .avatar-holder:hover {
-      transform: scale(1.025);
-      border-color: var(--blue);
-    }
-
-    body.admin-unlocked .avatar-holder:hover .avatar-change-tip {
-      opacity: 1;
-    }
-
-    /* صف الاسم + علامة التوثيق في المنتصف تماماً */
     .name-line {
       display: flex;
       align-items: center;
@@ -289,18 +276,15 @@
       background: transparent;
       padding: 0;
       position: relative;
-      transition: transform 0.16s ease;
       flex-shrink: 0;
+      transition: transform 0.15s ease;
     }
 
-    .verified-btn:active {
-      transform: scale(0.88);
-    }
+    .verified-btn:active { transform: scale(0.88); }
 
     .verified-btn svg {
       width: 25px;
       height: 25px;
-      filter: drop-shadow(0 0 8px rgba(29, 155, 240, 0.55));
     }
 
     .verified-btn.pulse-hit {
@@ -361,14 +345,9 @@
       flex-shrink: 0;
     }
 
-    .section-icon-box svg {
-      width: 19px;
-      height: 19px;
-    }
+    .section-icon-box svg { width: 19px; height: 19px; }
 
-    .section-title-text {
-      text-align: right;
-    }
+    .section-title-text { text-align: right; }
 
     .section-title h3 {
       font-size: 1.08rem;
@@ -409,9 +388,7 @@
       text-align: right;
     }
 
-    .journey-card.clickable {
-      cursor: pointer;
-    }
+    .journey-card.clickable { cursor: pointer; }
 
     .journey-card:hover {
       transform: translateY(-3px);
@@ -433,15 +410,9 @@
       flex-shrink: 0;
     }
 
-    .journey-icon svg {
-      width: 23px;
-      height: 23px;
-    }
+    .journey-icon svg { width: 23px; height: 23px; }
 
-    .journey-info {
-      flex: 1;
-      min-width: 0;
-    }
+    .journey-info { flex: 1; min-width: 0; }
 
     .journey-info small {
       display: block;
@@ -468,10 +439,7 @@
       transition: 0.2s ease;
     }
 
-    .journey-arrow svg {
-      width: 18px;
-      height: 18px;
-    }
+    .journey-arrow svg { width: 18px; height: 18px; }
 
     .journey-card:hover .journey-arrow {
       color: #fff;
@@ -503,14 +471,12 @@
       transform: translateY(-3px);
       border-color: rgba(59, 130, 246, 0.65);
       background: linear-gradient(145deg, rgba(24, 119, 242, 0.16), rgba(255,255,255,0.02));
-      box-shadow: 0 14px 32px rgba(24, 119, 242, 0.22);
     }
 
     .social-card.tt:hover {
       transform: translateY(-3px);
       border-color: rgba(0, 242, 234, 0.55);
       background: linear-gradient(145deg, rgba(0, 242, 234, 0.11), rgba(255, 0, 80, 0.07));
-      box-shadow: 0 14px 32px rgba(0, 242, 234, 0.15);
     }
 
     .social-right {
@@ -530,10 +496,7 @@
       flex-shrink: 0;
     }
 
-    .social-icon svg {
-      width: 21px;
-      height: 21px;
-    }
+    .social-icon svg { width: 21px; height: 21px; }
 
     .social-icon.fb {
       background: rgba(24, 119, 242, 0.18);
@@ -547,9 +510,7 @@
       color: #fff;
     }
 
-    .social-text {
-      text-align: right;
-    }
+    .social-text { text-align: right; }
 
     .social-text small {
       display: block;
@@ -583,10 +544,7 @@
       transition: 0.22s ease;
     }
 
-    .arrow-box svg {
-      width: 14px;
-      height: 14px;
-    }
+    .arrow-box svg { width: 14px; height: 14px; }
 
     .social-card:hover .arrow-box {
       color: #fff;
@@ -612,14 +570,9 @@
       transform: translateY(-3px);
       background: linear-gradient(135deg, rgba(37, 211, 102, 0.22), rgba(37, 211, 102, 0.06));
       border-color: rgba(37, 211, 102, 0.65);
-      box-shadow: 0 14px 34px rgba(37, 211, 102, 0.18);
     }
 
-    .wa-right {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-    }
+    .wa-right { display: flex; align-items: center; gap: 13px; }
 
     .wa-icon {
       width: 48px;
@@ -634,14 +587,9 @@
       flex-shrink: 0;
     }
 
-    .wa-icon svg {
-      width: 24px;
-      height: 24px;
-    }
+    .wa-icon svg { width: 24px; height: 24px; }
 
-    .wa-text {
-      text-align: right;
-    }
+    .wa-text { text-align: right; }
 
     .wa-text small {
       display: block;
@@ -672,7 +620,6 @@
       font-size: 0.85rem;
       font-weight: 800;
       white-space: nowrap;
-      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.28);
     }
 
     /* ==========================================
@@ -690,12 +637,11 @@
       justify-content: space-between;
       gap: 12px;
       padding: 18px 24px;
-      background: rgba(255, 255, 255, 0.02);
+      background: #13161d;
       border-bottom: 1px solid rgba(255, 255, 255, 0.06);
       position: sticky;
       top: 0;
       z-index: 20;
-      backdrop-filter: blur(12px);
     }
 
     .back-btn {
@@ -717,13 +663,9 @@
     .back-btn:hover {
       background: rgba(29, 155, 240, 0.15);
       border-color: var(--blue-border);
-      transform: translateX(3px);
     }
 
-    .back-btn svg {
-      width: 16px;
-      height: 16px;
-    }
+    .back-btn svg { width: 16px; height: 16px; }
 
     .portfolio-heading {
       font-size: 1.22rem;
@@ -731,17 +673,10 @@
       color: #fff;
     }
 
-    .portfolio-body {
-      padding: 26px 24px 36px;
-    }
+    .portfolio-body { padding: 26px 24px 36px; }
 
-    .portfolio-subsection {
-      margin-bottom: 28px;
-    }
-
-    .portfolio-subsection:last-child {
-      margin-bottom: 0;
-    }
+    .portfolio-subsection { margin-bottom: 28px; }
+    .portfolio-subsection:last-child { margin-bottom: 0; }
 
     .portfolio-subtitle {
       display: flex;
@@ -777,7 +712,6 @@
     .project-card:hover {
       border-color: var(--blue-border);
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-      transform: translateY(-3px);
     }
 
     .project-thumb {
@@ -785,7 +719,7 @@
       width: 100%;
       height: 200px;
       overflow: hidden;
-      background: #0b0d12;
+      background: #12161f;
     }
 
     .project-thumb img {
@@ -793,11 +727,6 @@
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.5s ease;
-    }
-
-    .project-card:hover .project-thumb img {
-      transform: scale(1.04);
     }
 
     .project-thumb::after {
@@ -812,8 +741,7 @@
       position: absolute;
       inset: 0;
       z-index: 5;
-      background: rgba(6, 8, 12, 0.65);
-      backdrop-filter: blur(3px);
+      background: rgba(6, 8, 12, 0.72);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -826,13 +754,8 @@
       pointer-events: none;
     }
 
-    body.admin-unlocked .project-thumb {
-      cursor: pointer;
-    }
-
-    body.admin-unlocked .project-thumb:hover .project-img-change-tip {
-      opacity: 1;
-    }
+    body.admin-unlocked .project-thumb { cursor: pointer; }
+    body.admin-unlocked .project-thumb:hover .project-img-change-tip { opacity: 1; }
 
     .project-content {
       padding: 18px 20px 20px;
@@ -872,19 +795,9 @@
       font-size: 0.86rem;
       font-weight: 800;
       text-decoration: none;
-      box-shadow: 0 6px 18px rgba(29, 155, 240, 0.35);
-      transition: 0.22s ease;
     }
 
-    .btn-visit:hover {
-      filter: brightness(1.08);
-      transform: translateY(-2px);
-    }
-
-    .btn-visit svg {
-      width: 15px;
-      height: 15px;
-    }
+    .btn-visit svg { width: 15px; height: 15px; }
 
     .empty-state {
       text-align: center;
@@ -897,7 +810,7 @@
     }
 
     /* ==========================================
-       5. الفوتر في آخر الموقع
+       5. الفوتر
        ========================================== */
     .site-footer {
       background: #0b0d11;
@@ -927,20 +840,19 @@
       position: fixed;
       top: 14px;
       left: 50%;
-      transform: translateX(-50%) translateY(-90px);
+      transform: translateX(-50%) translateY(-110px);
       z-index: 90;
       display: flex;
       align-items: center;
       gap: 12px;
       padding: 9px 12px 9px 16px;
       border-radius: 999px;
-      background: rgba(13, 16, 22, 0.94);
+      background: #0e1118;
       border: 1px solid var(--blue-border);
-      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75), 0 0 22px rgba(29, 155, 240, 0.25);
-      backdrop-filter: blur(14px);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75);
       opacity: 0;
       pointer-events: none;
-      transition: 0.3s cubic-bezier(.2,.8,.2,1);
+      transition: 0.3s ease;
       max-width: calc(100vw - 24px);
     }
 
@@ -959,12 +871,7 @@
       gap: 7px;
     }
 
-    .admin-bar-text svg {
-      width: 16px;
-      height: 16px;
-      color: #66beff;
-      flex-shrink: 0;
-    }
+    .admin-bar-text svg { width: 16px; height: 16px; color: #66beff; flex-shrink: 0; }
 
     .admin-lock-btn {
       border: none;
@@ -977,12 +884,7 @@
       font-weight: 800;
       padding: 6px 12px;
       border-radius: 999px;
-      transition: 0.2s;
       white-space: nowrap;
-    }
-
-    .admin-lock-btn:hover {
-      background: rgba(239, 68, 68, 0.3);
     }
 
     /* ==========================================
@@ -992,8 +894,7 @@
       position: fixed;
       inset: 0;
       z-index: 120;
-      background: rgba(3, 4, 7, 0.8);
-      backdrop-filter: blur(10px);
+      background: rgba(3, 4, 7, 0.85);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1003,10 +904,7 @@
       transition: 0.22s ease;
     }
 
-    .modal-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
 
     .modal-box {
       width: 100%;
@@ -1017,12 +915,6 @@
       padding: 24px 22px 20px;
       text-align: center;
       box-shadow: 0 30px 80px rgba(0, 0, 0, 0.85);
-      transform: translateY(12px) scale(0.97);
-      transition: 0.25s ease;
-    }
-
-    .modal-backdrop.open .modal-box {
-      transform: translateY(0) scale(1);
     }
 
     .modal-icon {
@@ -1038,23 +930,10 @@
       justify-content: center;
     }
 
-    .modal-icon svg {
-      width: 25px;
-      height: 25px;
-    }
+    .modal-icon svg { width: 25px; height: 25px; }
 
-    .modal-box h4 {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-
-    .modal-box p {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
+    .modal-box h4 { font-size: 1.1rem; font-weight: 800; color: #fff; margin-bottom: 4px; }
+    .modal-box p { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 16px; }
 
     .pass-input {
       width: 100%;
@@ -1069,7 +948,6 @@
       letter-spacing: 6px;
       text-align: center;
       outline: none;
-      transition: 0.2s;
       margin-bottom: 8px;
     }
 
@@ -1084,18 +962,12 @@
       font-weight: 700;
       color: #f87171;
       opacity: 0;
-      transition: 0.2s;
       margin-bottom: 8px;
     }
 
-    .pass-error.show {
-      opacity: 1;
-    }
+    .pass-error.show { opacity: 1; }
 
-    .modal-btns {
-      display: flex;
-      gap: 10px;
-    }
+    .modal-btns { display: flex; gap: 10px; }
 
     .modal-btn {
       flex: 1;
@@ -1106,32 +978,16 @@
       font-weight: 800;
       padding: 10px 14px;
       border-radius: 12px;
-      transition: 0.2s;
     }
 
-    .modal-btn.cancel {
-      background: rgba(255, 255, 255, 0.07);
-      color: #d0d5dd;
-    }
-
-    .modal-btn.cancel:hover {
-      background: rgba(255, 255, 255, 0.12);
-    }
+    .modal-btn.cancel { background: rgba(255, 255, 255, 0.07); color: #d0d5dd; }
 
     .modal-btn.confirm {
       background: linear-gradient(135deg, #1d9bf0, #0d6efd);
       color: #fff;
-      box-shadow: 0 6px 18px rgba(29, 155, 240, 0.35);
     }
 
-    .modal-btn.confirm:hover {
-      filter: brightness(1.08);
-    }
-
-    .shake {
-      animation: shakeAnim 0.34s ease;
-    }
-
+    .shake { animation: shakeAnim 0.34s ease; }
     @keyframes shakeAnim {
       0%, 100% { transform: translateX(0); }
       25% { transform: translateX(-7px); }
@@ -1157,78 +1013,47 @@
       white-space: nowrap;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     /* ==========================================
-       8. استجابة الموبايل
+       8. استجابة الموبايل وتدوير الشاشة
        ========================================== */
     @media (max-width: 680px) {
-      body {
-        padding: 0 0 45px;
-      }
-      .site-shell {
-        border-radius: 0;
-        border-left: none;
-        border-right: none;
-      }
-      .cover-wrap {
-        height: 205px;
-      }
-      .profile-top {
-        padding: 0 16px 22px;
-      }
-      .avatar-holder {
-        width: 142px;
-        height: 142px;
-        margin-top: -71px;
-      }
-      .name-en {
-        font-size: 1.44rem;
-      }
-      .site-body {
-        padding: 22px 16px 28px;
-      }
-      .journey-grid,
-      .social-grid {
-        grid-template-columns: 1fr;
-      }
-      .whatsapp-card {
-        flex-direction: column;
-        align-items: stretch;
-      }
-      .wa-cta {
-        justify-content: center;
-      }
+      body { padding: 0 0 45px; }
+      .site-shell { border-radius: 0; border-left: none; border-right: none; }
+      .cover-wrap { height: 205px; }
+      .profile-top { padding: 0 16px 22px; }
+      .avatar-holder { width: 142px; height: 142px; margin-top: -71px; }
+      .name-en { font-size: 1.44rem; }
+      .site-body { padding: 22px 16px 28px; }
+      .journey-grid, .social-grid { grid-template-columns: 1fr; }
+      .whatsapp-card { flex-direction: column; align-items: stretch; }
+      .wa-cta { justify-content: center; }
       .admin-bar {
         width: calc(100% - 24px);
         justify-content: space-between;
         padding: 8px 10px 8px 12px;
       }
-      .admin-bar-text {
-        font-size: 0.72rem;
-      }
-      .portfolio-topbar {
-        padding: 14px 16px;
-      }
-      .portfolio-body {
-        padding: 20px 16px 28px;
-      }
-      .back-btn {
-        padding: 8px 12px;
-        font-size: 0.8rem;
-      }
-      .portfolio-heading {
-        font-size: 1.05rem;
-      }
+      .admin-bar-text { font-size: 0.72rem; }
+      .portfolio-topbar { padding: 14px 16px; }
+      .portfolio-body { padding: 20px 16px 28px; }
+      .back-btn { padding: 8px 12px; font-size: 0.8rem; }
+      .portfolio-heading { font-size: 1.05rem; }
+    }
+
+    /* وضع الشاشة الأفقية (Landscape) للموبايل */
+    @media (max-height: 500px) and (orientation: landscape) {
+      body { padding: 0 0 30px; align-items: flex-start; }
+      .cover-wrap { height: 160px; }
+      .avatar-holder { width: 110px; height: 110px; margin-top: -55px; }
+      .name-en { font-size: 1.25rem; }
+      .profile-top { padding-bottom: 16px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- شريط وضع التعديل (يظهر بعد كلمة السر 4753) -->
+  <!-- شريط وضع التعديل -->
   <div class="admin-bar" id="adminBar">
     <div class="admin-bar-text">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1252,6 +1077,7 @@
           <span>OFFICIAL PROFILE</span>
         </div>
 
+        <!-- رسم الغلاف بدون أي فلاتر GPU ثقيلة لمنع الشاشة السوداء -->
         <svg id="coverArtwork" class="cover-media" viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice" aria-label="Cover">
           <defs>
             <linearGradient id="skyBg" x1="0" y1="0" x2="0" y2="1">
@@ -1259,9 +1085,17 @@
               <stop offset="48%" stop-color="#191b20"/>
               <stop offset="100%" stop-color="#0d0f13"/>
             </linearGradient>
-            <radialGradient id="mistGlow" cx="50%" cy="54%" r="56%">
-              <stop offset="0%" stop-color="#7c828f" stop-opacity="0.42"/>
-              <stop offset="55%" stop-color="#363942" stop-opacity="0.22"/>
+            <radialGradient id="mistGlow" cx="50%" cy="56%" r="56%">
+              <stop offset="0%" stop-color="#7c828f" stop-opacity="0.4"/>
+              <stop offset="55%" stop-color="#363942" stop-opacity="0.2"/>
+              <stop offset="100%" stop-color="#0d0f13" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="mistLeft" cx="25%" cy="75%" r="35%">
+              <stop offset="0%" stop-color="#9ca3af" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="#0d0f13" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="mistRight" cx="80%" cy="72%" r="38%">
+              <stop offset="0%" stop-color="#6b7280" stop-opacity="0.34"/>
               <stop offset="100%" stop-color="#0d0f13" stop-opacity="0"/>
             </radialGradient>
             <linearGradient id="fogBottom" x1="0" y1="0" x2="0" y2="1">
@@ -1274,26 +1108,12 @@
               <stop offset="35%" stop-color="#121419"/>
               <stop offset="100%" stop-color="#07080a"/>
             </linearGradient>
-            <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
-              <feGaussianBlur stdDeviation="16"/>
-            </filter>
-            <filter id="headlightGlow" x="-60%" y="-60%" width="220%" height="220%">
-              <feGaussianBlur stdDeviation="7" result="blur"/>
-              <feMerge>
-                <feMergeNode in="blur"/>
-                <feMergeNode in="SourceGraphic"/>
-              </feMerge>
-            </filter>
           </defs>
 
           <rect width="1200" height="460" fill="url(#skyBg)"/>
-          <ellipse cx="600" cy="270" rx="560" ry="210" fill="url(#mistGlow)"/>
-
-          <g filter="url(#softBlur)" opacity="0.45">
-            <ellipse cx="240" cy="340" rx="240" ry="55" fill="#9ca3af"/>
-            <ellipse cx="920" cy="330" rx="280" ry="65" fill="#6b7280"/>
-            <ellipse cx="620" cy="255" rx="360" ry="45" fill="#4b5563"/>
-          </g>
+          <ellipse cx="600" cy="275" rx="560" ry="210" fill="url(#mistGlow)"/>
+          <ellipse cx="240" cy="345" rx="260" ry="70" fill="url(#mistLeft)"/>
+          <ellipse cx="940" cy="335" rx="300" ry="80" fill="url(#mistRight)"/>
 
           <text x="625" y="168" text-anchor="middle"
                 font-family="Impact, 'Arial Black', 'Segoe UI', sans-serif"
@@ -1308,7 +1128,6 @@
             <rect x="34" y="66" width="52" height="26" rx="10" fill="#0b0c0f"/>
             <rect x="98" y="66" width="52" height="26" rx="10" fill="#0b0c0f"/>
             <rect x="84" y="75" width="16" height="6" rx="2" fill="#0b0c0f"/>
-            <path d="M40 71 L52 71 M104 71 L116 71" stroke="#6b7280" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
             <ellipse cx="92" cy="122" rx="18" ry="11" fill="#d1d5db"/>
             <ellipse cx="92" cy="117" rx="7" ry="4.5" fill="#111318"/>
             <path d="M92 122 L92 135 M79 137 Q92 143 105 137" stroke="#111318" stroke-width="3.8" fill="none" stroke-linecap="round"/>
@@ -1322,25 +1141,22 @@
                   fill="#16181f" stroke="#404654" stroke-width="2"/>
             <path d="M262 67 L446 55 L584 82 L458 93 Z" fill="#08090c"/>
             <path d="M62 138 L468 110 L728 136" stroke="#525968" stroke-width="2.4" fill="none" opacity="0.8"/>
-            <path d="M118 142 L430 126 L690 144" stroke="#2a2e37" stroke-width="2" fill="none"/>
 
-            <g filter="url(#headlightGlow)">
-              <g transform="translate(22, 118)">
-                <circle cx="20" cy="18" r="17" fill="#0c0d10" stroke="#e5e7eb" stroke-width="4.2"/>
-                <circle cx="20" cy="18" r="8" fill="#ffffff"/>
-                <circle cx="72" cy="18" r="17" fill="#0c0d10" stroke="#e5e7eb" stroke-width="4.2"/>
-                <circle cx="72" cy="18" r="8" fill="#ffffff"/>
-              </g>
+            <g transform="translate(22, 118)">
+              <circle cx="20" cy="18" r="20" fill="#1d9bf0" opacity="0.16"/>
+              <circle cx="20" cy="18" r="16" fill="#0c0d10" stroke="#e5e7eb" stroke-width="4"/>
+              <circle cx="20" cy="18" r="7" fill="#ffffff"/>
+              <circle cx="72" cy="18" r="20" fill="#1d9bf0" opacity="0.16"/>
+              <circle cx="72" cy="18" r="16" fill="#0c0d10" stroke="#e5e7eb" stroke-width="4"/>
+              <circle cx="72" cy="18" r="7" fill="#ffffff"/>
             </g>
 
-            <g>
-              <circle cx="180" cy="162" r="38" fill="#07080a" stroke="#282c35" stroke-width="6"/>
-              <circle cx="180" cy="162" r="19" fill="#161920" stroke="#3b414f" stroke-width="2"/>
-              <circle cx="180" cy="162" r="7" fill="#9ca3af"/>
-              <circle cx="602" cy="162" r="38" fill="#07080a" stroke="#282c35" stroke-width="6"/>
-              <circle cx="602" cy="162" r="19" fill="#161920" stroke="#3b414f" stroke-width="2"/>
-              <circle cx="602" cy="162" r="7" fill="#9ca3af"/>
-            </g>
+            <circle cx="180" cy="162" r="38" fill="#07080a" stroke="#282c35" stroke-width="6"/>
+            <circle cx="180" cy="162" r="19" fill="#161920" stroke="#3b414f" stroke-width="2"/>
+            <circle cx="180" cy="162" r="7" fill="#9ca3af"/>
+            <circle cx="602" cy="162" r="38" fill="#07080a" stroke="#282c35" stroke-width="6"/>
+            <circle cx="602" cy="162" r="19" fill="#161920" stroke="#3b414f" stroke-width="2"/>
+            <circle cx="602" cy="162" r="7" fill="#9ca3af"/>
           </g>
 
           <rect y="290" width="1200" height="170" fill="url(#fogBottom)"/>
@@ -1375,10 +1191,6 @@
                 <rect x="7" y="7" width="7" height="7" fill="#18191d"/>
                 <rect x="3.5" y="3.5" width="3" height="3" fill="#9ca3af" opacity="0.55"/>
               </pattern>
-              <radialGradient id="avVignette" cx="50%" cy="48%" r="56%">
-                <stop offset="66%" stop-color="#000" stop-opacity="0"/>
-                <stop offset="100%" stop-color="#000" stop-opacity="0.26"/>
-              </radialGradient>
               <linearGradient id="visorSheen" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#ffffff"/>
                 <stop offset="50%" stop-color="#cfd3da"/>
@@ -1407,13 +1219,10 @@
             <rect x="126" y="145" width="72" height="50" rx="18" fill="#12141a"/>
             <rect x="222" y="145" width="72" height="50" rx="18" fill="#12141a"/>
             <path d="M148 196 L174 150 M240 196 L266 150" stroke="#f3f4f6" stroke-width="5" stroke-linecap="round" opacity="0.82"/>
-            <path d="M160 196 L184 156" stroke="#9ca3af" stroke-width="2.5" stroke-linecap="round" opacity="0.65"/>
             <path d="M204 136 L210 124 L216 136 Z" fill="#e2e5ea"/>
 
             <path d="M150 306 C138 334, 126 354, 112 368" stroke="url(#shemaghWeave)" stroke-width="15" fill="none" stroke-linecap="round"/>
             <path d="M262 308 C276 334, 290 352, 302 366" stroke="url(#shemaghWeave)" stroke-width="15" fill="none" stroke-linecap="round"/>
-
-            <rect width="420" height="420" fill="url(#avVignette)"/>
           </svg>
 
           <img id="avatarUploadedImg" alt="الصورة الشخصية">
@@ -1613,7 +1422,8 @@
           <div class="project-grid">
             <article class="project-card">
               <div class="project-thumb" id="projectThumb" title="صورة الموقع">
-                <img id="projectImg" src="https://image.thum.io/get/width/900/crop/600/noanimate/https://manko1pan.github.io/albq-w-abu-alnaja/" alt="ديوان عائلة أبناء إبراهيم سليمان البوقي">
+                <!-- صورة افتراضية فورية (SVG مدمج) حتى لا يحدث تعليق أو شاشة سوداء -->
+                <img id="projectImg" alt="ديوان عائلة أبناء إبراهيم سليمان البوقي">
                 <div class="project-img-change-tip">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
@@ -1664,7 +1474,7 @@
       </div>
     </div>
 
-    <!-- ================= الفوتر في آخر الموقع ================= -->
+    <!-- ================= الفوتر ================= -->
     <footer class="site-footer">
       تم تطوير وتصميم هذا الموقع بواسطة <span class="dev-name">manko1pan</span>
     </footer>
@@ -1705,9 +1515,46 @@
       const SECRET_PASS = '4753';
       const DB_NAME = 'AymanBrandDB';
       const STORE_NAME = 'media';
-      const LS_COVER = 'ayman_cover_img_v5';
-      const LS_AVATAR = 'ayman_avatar_img_v5';
-      const LS_PROJECT = 'ayman_project_img_v5';
+      const LS_COVER = 'ayman_cover_img_v6';
+      const LS_AVATAR = 'ayman_avatar_img_v6';
+      const LS_PROJECT = 'ayman_project_img_v6';
+
+      // صورة افتراضية مدمجة (SVG Data URI) لمشروع الموقع بدون أي اعتماد على شبكة خارجية
+      const DEFAULT_PROJECT_IMG =
+        'data:image/svg+xml;utf8,' + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0f172a"/>
+              <stop offset="100%" stop-color="#090d16"/>
+            </linearGradient>
+            <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f5d08a"/>
+              <stop offset="100%" stop-color="#c99b44"/>
+            </linearGradient>
+          </defs>
+          <rect width="900" height="560" fill="url(#bg)"/>
+          <circle cx="450" cy="90" r="260" fill="#1d9bf0" opacity="0.08"/>
+          <rect x="40" y="28" width="820" height="54" rx="14" fill="#111827" stroke="#263244"/>
+          <circle cx="78" cy="55" r="10" fill="#22c55e"/>
+          <text x="470" y="62" text-anchor="middle" font-family="Cairo, Tahoma, sans-serif" font-size="22" font-weight="700" fill="#e5e7eb">ديوان عائلة أبناء إبراهيم سليمان البوقي — آل البق وأبو النجا</text>
+          <rect x="110" y="140" width="680" height="240" rx="22" fill="#131c2e" stroke="#2b3b57" stroke-width="2"/>
+          <path d="M450 180 C380 180 330 230 330 300 C330 345 385 365 450 365 C515 365 570 345 570 300 C570 230 520 180 450 180 Z" fill="none" stroke="url(#gold)" stroke-width="3"/>
+          <line x1="450" y1="205" x2="450" y2="340" stroke="#c99b44" stroke-width="2.5"/>
+          <line x1="360" y1="265" x2="540" y2="265" stroke="#c99b44" stroke-width="2.5"/>
+          <circle cx="450" cy="265" r="18" fill="#1d9bf0"/>
+          <circle cx="390" cy="225" r="12" fill="#f5d08a"/>
+          <circle cx="510" cy="225" r="12" fill="#f5d08a"/>
+          <circle cx="390" cy="310" r="12" fill="#f5d08a"/>
+          <circle cx="510" cy="310" r="12" fill="#f5d08a"/>
+          <rect x="250" y="410" width="190" height="86" rx="16" fill="#111827" stroke="#263244"/>
+          <text x="345" y="450" text-anchor="middle" font-family="Cairo, Tahoma, sans-serif" font-size="18" font-weight="700" fill="#7cc4ff">شجرة الذرية</text>
+          <text x="345" y="478" text-anchor="middle" font-family="Cairo, Tahoma, sans-serif" font-size="14" fill="#9ca3af">تفاعلية وتوثيقية</text>
+          <rect x="460" y="410" width="190" height="86" rx="16" fill="#111827" stroke="#263244"/>
+          <text x="555" y="450" text-anchor="middle" font-family="Cairo, Tahoma, sans-serif" font-size="18" font-weight="700" fill="#7cc4ff">سجل النسب</text>
+          <text x="555" y="478" text-anchor="middle" font-family="Cairo, Tahoma, sans-serif" font-size="14" fill="#9ca3af">توثيق الأجيال</text>
+        </svg>
+        `);
 
       const homePage = document.getElementById('homePage');
       const portfolioPage = document.getElementById('portfolioPage');
@@ -1738,19 +1585,22 @@
       const confirmPassBtn = document.getElementById('confirmPassBtn');
       const toastBox = document.getElementById('toastBox');
 
+      // تعيين صورة المشروع الافتراضية فوراً
+      projectImg.src = DEFAULT_PROJECT_IMG;
+
       /* ==========================================
-         التنقل بين الصفحة الرئيسية وصفحة الأعمال
+         التنقل بين الصفحتين
          ========================================== */
       function showPortfolio() {
         homePage.style.display = 'none';
         portfolioPage.style.display = 'block';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo(0, 0);
       }
 
       function showHome() {
         portfolioPage.style.display = 'none';
         homePage.style.display = 'block';
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo(0, 0);
       }
 
       openPortfolioBtn.addEventListener('click', showPortfolio);
@@ -1760,11 +1610,17 @@
           showPortfolio();
         }
       });
-
       backToHomeBtn.addEventListener('click', showHome);
 
       /* ==========================================
-         IndexedDB + LocalStorage للحفظ الدائم
+         فحص صحة روابط الصور المحفوظة
+         ========================================== */
+      function isValidImageData(str) {
+        return typeof str === 'string' && str.startsWith('data:image/') && str.length > 100;
+      }
+
+      /* ==========================================
+         IndexedDB + LocalStorage
          ========================================== */
       function openDB() {
         return new Promise((resolve, reject) => {
@@ -1782,6 +1638,7 @@
       }
 
       async function saveToStorage(key, dataUrl) {
+        if (!isValidImageData(dataUrl)) return;
         try {
           localStorage.setItem(key, dataUrl);
         } catch (e) {}
@@ -1799,14 +1656,18 @@
       async function loadFromStorage(key) {
         try {
           const fromLS = localStorage.getItem(key);
-          if (fromLS) return fromLS;
+          if (isValidImageData(fromLS)) return fromLS;
+          if (fromLS !== null && !isValidImageData(fromLS)) localStorage.removeItem(key);
         } catch (e) {}
         try {
           const db = await openDB();
           return await new Promise((resolve) => {
             const tx = db.transaction(STORE_NAME, 'readonly');
             const req = tx.objectStore(STORE_NAME).get(key);
-            req.onsuccess = () => resolve(req.result || null);
+            req.onsuccess = () => {
+              const val = req.result;
+              resolve(isValidImageData(val) ? val : null);
+            };
             req.onerror = () => resolve(null);
           });
         } catch (e) {
@@ -1815,53 +1676,55 @@
       }
 
       async function restoreSavedMedia() {
-        const savedCover = await loadFromStorage(LS_COVER);
-        if (savedCover) {
-          coverUploadedImg.src = savedCover;
-          coverUploadedImg.style.display = 'block';
-          coverArtwork.style.display = 'none';
-        }
+        try {
+          const savedCover = await loadFromStorage(LS_COVER);
+          if (savedCover) {
+            coverUploadedImg.src = savedCover;
+            coverUploadedImg.style.display = 'block';
+            coverArtwork.style.display = 'none';
+          }
 
-        const savedAvatar = await loadFromStorage(LS_AVATAR);
-        if (savedAvatar) {
-          avatarUploadedImg.src = savedAvatar;
-          avatarUploadedImg.style.display = 'block';
-          avatarArtwork.style.display = 'none';
-        }
+          const savedAvatar = await loadFromStorage(LS_AVATAR);
+          if (savedAvatar) {
+            avatarUploadedImg.src = savedAvatar;
+            avatarUploadedImg.style.display = 'block';
+            avatarArtwork.style.display = 'none';
+          }
 
-        const savedProject = await loadFromStorage(LS_PROJECT);
-        if (savedProject) {
-          projectImg.src = savedProject;
-        }
+          const savedProject = await loadFromStorage(LS_PROJECT);
+          if (savedProject) {
+            projectImg.src = savedProject;
+          }
+        } catch (e) {}
       }
       restoreSavedMedia();
 
-      // في حال فشل تحميل لقطة الموقع الافتراضية نضع صورة بديلة أنيقة
-      projectImg.addEventListener('error', function onImgErr() {
-        projectImg.removeEventListener('error', onImgErr);
-        projectImg.src = 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80';
-      });
-
       /* ==========================================
-         ضغط الصور قبل الحفظ
+         ضغط الصور
          ========================================== */
       function compressImage(file, maxW, maxH, quality, cb) {
         const reader = new FileReader();
         reader.onload = (ev) => {
           const img = new Image();
           img.onload = () => {
-            let w = img.width;
-            let h = img.height;
-            const scale = Math.min(maxW / w, maxH / h, 1);
-            w = Math.max(1, Math.round(w * scale));
-            h = Math.max(1, Math.round(h * scale));
+            try {
+              let w = img.width || 1;
+              let h = img.height || 1;
+              const scale = Math.min(maxW / w, maxH / h, 1);
+              w = Math.max(1, Math.round(w * scale));
+              h = Math.max(1, Math.round(h * scale));
 
-            const canvas = document.createElement('canvas');
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            cb(canvas.toDataURL('image/jpeg', quality));
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              const dataUrl = canvas.toDataURL('image/jpeg', quality);
+              if (isValidImageData(dataUrl)) cb(dataUrl);
+              else showToast('تعذر حفظ الصورة');
+            } catch (err) {
+              showToast('حدث خطأ أثناء معالجة الصورة');
+            }
           };
           img.onerror = () => showToast('تعذر قراءة الصورة المختارة');
           img.src = ev.target.result;
@@ -1877,7 +1740,7 @@
         toastBox.textContent = msg;
         toastBox.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toastBox.classList.remove('show'), 2600);
+        toastTimer = setTimeout(() => toastBox.classList.remove('show'), 2400);
       }
 
       /* ==========================================
@@ -1914,7 +1777,7 @@
       }
 
       function normalizeDigits(str) {
-        return str
+        return String(str || '')
           .replace(/[٠-٩]/g, (d) => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
           .replace(/[۰-۹]/g, (d) => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
           .trim();
@@ -1964,7 +1827,7 @@
         if (!document.body.classList.contains('admin-unlocked')) return;
         const file = e.target.files && e.target.files[0];
         if (!file) return;
-        compressImage(file, 1400, 700, 0.88, async (dataUrl) => {
+        compressImage(file, 1400, 700, 0.86, async (dataUrl) => {
           coverUploadedImg.src = dataUrl;
           coverUploadedImg.style.display = 'block';
           coverArtwork.style.display = 'none';
@@ -1986,7 +1849,7 @@
         input.onchange = (ev) => {
           const file = ev.target.files && ev.target.files[0];
           if (!file) return;
-          compressImage(file, 600, 600, 0.88, async (dataUrl) => {
+          compressImage(file, 600, 600, 0.86, async (dataUrl) => {
             avatarUploadedImg.src = dataUrl;
             avatarUploadedImg.style.display = 'block';
             avatarArtwork.style.display = 'none';
@@ -1998,7 +1861,7 @@
       });
 
       /* ==========================================
-         تغيير صورة الموقع في قسم المواقع
+         تغيير صورة الموقع
          ========================================== */
       projectThumb.addEventListener('click', (e) => {
         if (!document.body.classList.contains('admin-unlocked')) return;
@@ -2010,13 +1873,30 @@
         if (!document.body.classList.contains('admin-unlocked')) return;
         const file = e.target.files && e.target.files[0];
         if (!file) return;
-        compressImage(file, 1200, 750, 0.88, async (dataUrl) => {
+        compressImage(file, 1200, 750, 0.86, async (dataUrl) => {
           projectImg.src = dataUrl;
           await saveToStorage(LS_PROJECT, dataUrl);
           showToast('تم حفظ صورة الموقع بنجاح');
         });
         projectFileInput.value = '';
       });
+
+      /* ==========================================
+         معالجة تدوير الشاشة لمنع أي تجمد/شاشة سوداء
+         ========================================== */
+      let resizeTimer = null;
+      function handleViewportChange() {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          // إعادة حساب التمرير إذا كانت الصفحة في وضع غير صحيح
+          if (getComputedStyle(homePage).display === 'none' &&
+              getComputedStyle(portfolioPage).display === 'none') {
+            homePage.style.display = 'block';
+          }
+        }, 120);
+      }
+      window.addEventListener('resize', handleViewportChange, { passive: true });
+      window.addEventListener('orientationchange', handleViewportChange, { passive: true });
 
     })();
   </script>
