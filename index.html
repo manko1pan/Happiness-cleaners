@@ -1636,67 +1636,90 @@
           req.onerror = () => reject(req.error);
         });
       }
+const FIREBASE_URL = 'https://ayman-nasser-default-rtdb.firebaseio.com';
 
-      async function saveToStorage(key, dataUrl) {
-        if (!isValidImageData(dataUrl)) return;
-        try {
-          localStorage.setItem(key, dataUrl);
-        } catch (e) {}
-        try {
-          const db = await openDB();
-          await new Promise((resolve, reject) => {
-            const tx = db.transaction(STORE_NAME, 'readwrite');
-            tx.objectStore(STORE_NAME).put(dataUrl, key);
-            tx.oncomplete = resolve;
-            tx.onerror = () => reject(tx.error);
-          });
-        } catch (e) {}
+async function saveToStorage(key, dataUrl) {
+  if (!isValidImageData(dataUrl)) return;
+
+  try {
+    localStorage.setItem(key, dataUrl);
+  } catch (e) {}
+
+  try {
+    const db = await openDB();
+    await new Promise((resolve, reject) => {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).put(dataUrl, key);
+      tx.oncomplete = resolve;
+      tx.onerror = () => reject(tx.error);
+    });
+  } catch (e) {}
+
+  try {
+    await fetch(`${FIREBASE_URL}/siteMedia/${encodeURIComponent(key)}.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(dataUrl)
+    });
+  } catch (e) {}
+}
+
+async function loadFromStorage(key) {
+  try {
+    const res = await fetch(`${FIREBASE_URL}/siteMedia/${encodeURIComponent(key)}.json`);
+    if (res.ok) {
+      const val = await res.json();
+      if (isValidImageData(val)) {
+        try { localStorage.setItem(key, val); } catch (e) {}
+        return val;
       }
+    }
+  } catch (e) {}
 
-      async function loadFromStorage(key) {
-        try {
-          const fromLS = localStorage.getItem(key);
-          if (isValidImageData(fromLS)) return fromLS;
-          if (fromLS !== null && !isValidImageData(fromLS)) localStorage.removeItem(key);
-        } catch (e) {}
-        try {
-          const db = await openDB();
-          return await new Promise((resolve) => {
-            const tx = db.transaction(STORE_NAME, 'readonly');
-            const req = tx.objectStore(STORE_NAME).get(key);
-            req.onsuccess = () => {
-              const val = req.result;
-              resolve(isValidImageData(val) ? val : null);
-            };
-            req.onerror = () => resolve(null);
-          });
-        } catch (e) {
-          return null;
-        }
-      }
+  try {
+    const fromLS = localStorage.getItem(key);
+    if (isValidImageData(fromLS)) return fromLS;
+    if (fromLS !== null && !isValidImageData(fromLS)) localStorage.removeItem(key);
+  } catch (e) {}
 
-      async function restoreSavedMedia() {
-        try {
-          const savedCover = await loadFromStorage(LS_COVER);
-          if (savedCover) {
-            coverUploadedImg.src = savedCover;
-            coverUploadedImg.style.display = 'block';
-            coverArtwork.style.display = 'none';
-          }
+  try {
+    const db = await openDB();
+    return await new Promise((resolve) => {
+      const tx = db.transaction(STORE_NAME, 'readonly');
+      const req = tx.objectStore(STORE_NAME).get(key);
+      req.onsuccess = () => {
+        const val = req.result;
+        resolve(isValidImageData(val) ? val : null);
+      };
+      req.onerror = () => resolve(null);
+    });
+  } catch (e) {
+    return null;
+  }
+}
 
-          const savedAvatar = await loadFromStorage(LS_AVATAR);
-          if (savedAvatar) {
-            avatarUploadedImg.src = savedAvatar;
-            avatarUploadedImg.style.display = 'block';
-            avatarArtwork.style.display = 'none';
-          }
+async function restoreSavedMedia() {
+  try {
+    const savedCover = await loadFromStorage(LS_COVER);
+    if (savedCover) {
+      coverUploadedImg.src = savedCover;
+      coverUploadedImg.style.display = 'block';
+      coverArtwork.style.display = 'none';
+    }
 
-          const savedProject = await loadFromStorage(LS_PROJECT);
-          if (savedProject) {
-            projectImg.src = savedProject;
-          }
-        } catch (e) {}
-      }
+    const savedAvatar = await loadFromStorage(LS_AVATAR);
+    if (savedAvatar) {
+      avatarUploadedImg.src = savedAvatar;
+      avatarUploadedImg.style.display = 'block';
+      avatarArtwork.style.display = 'none';
+    }
+
+    const savedProject = await loadFromStorage(LS_PROJECT);
+    if (savedProject) {
+      projectImg.src = savedProject;
+    }
+  } catch (e) {}
+    }
       restoreSavedMedia();
 
       /* ==========================================
